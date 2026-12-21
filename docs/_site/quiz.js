@@ -33,6 +33,26 @@ function warnStorage() {
   }
 }
 
+function isCorrect(option, answer) {
+  return option.trim().replace(/\.$/, '') === answer.trim().replace(/\.$/, '');
+}
+
+function repairGrades(row, topic) {
+  let changed = false;
+  for (const response of row.answers) {
+    if (!response?.options?.length || response.skipped || !response.text) continue;
+    const question = topic.questions.find(item => item.prompt === response.prompt);
+    if (!question || !isCorrect(response.reference, question.answer)) continue;
+    const grade = Number(isCorrect(response.text, question.answer));
+    if (response.grade !== grade || response.reference !== question.answer) {
+      response.grade = grade;
+      response.reference = question.answer;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 function records() {
   try {
     for (const key of Object.keys(localStorage)) {
@@ -42,6 +62,13 @@ function records() {
         const topic = quizzes.find(item => item.id === row.topic);
         if (topic && Array.isArray(row.answers) && row.step >= 0 && row.step < topic.questions.length) {
           memory.set(key, row);
+          if (repairGrades(row, topic)) {
+            try {
+              localStorage.setItem(key, JSON.stringify(row));
+            } catch {
+              storageFailed = true;
+            }
+          }
         }
       } catch { continue; }
     }
@@ -210,7 +237,7 @@ function showQuestion() {
       Array.from(choices.children).forEach((button,index) => {
         button.disabled = true;
         const option = response.options[index];
-        button.classList.toggle('correct', option === question.answer);
+        button.classList.toggle('correct', isCorrect(option, question.answer));
         button.classList.toggle('wrong', option === response.text && !response.grade);
       });
       showFeedback();
@@ -223,7 +250,7 @@ function showQuestion() {
       button.onclick = () => {
         response.text = option;
         response.skipped = false;
-        response.grade = Number(option === question.answer);
+        response.grade = Number(isCorrect(option, question.answer));
         mark();
         next.focus({preventScroll:true});
         next.scrollIntoView({block:'nearest'});

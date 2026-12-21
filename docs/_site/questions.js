@@ -31,7 +31,7 @@ const quizzes = [
       },
       {
         "prompt": "Qual é a função do SGBD?",
-        "answer": "Gerenciar o acesso e as operações sobre os dados",
+        "answer": "Gerenciar o acesso e as operações sobre os dados.",
         "choices": [
           "Gerenciar o acesso e as operações sobre os dados.",
           "Criar os dados do mundo real.",
@@ -55,7 +55,7 @@ const quizzes = [
       },
       {
         "prompt": "Sem SGBD, quem implementa a busca em arquivos próprios?",
-        "answer": "A aplicação ou suas bibliotecas",
+        "answer": "A aplicação ou suas bibliotecas.",
         "choices": [
           "A aplicação ou suas bibliotecas.",
           "O usuário final a cada consulta.",
@@ -67,7 +67,7 @@ const quizzes = [
       },
       {
         "prompt": "Após uma falha no disco, qual recurso permite recuperar registros perdidos?",
-        "answer": "Uma cópia de segurança recuperável",
+        "answer": "Uma cópia de segurança recuperável.",
         "choices": [
           "Uma cópia de segurança recuperável.",
           "Um filtro de pesquisa.",
@@ -97,7 +97,7 @@ const quizzes = [
       },
       {
         "prompt": "Um sistema tem backup diário às 20h. Sem outro registro, o que pode ser garantido após falha às 22h se a cópia das 20h está íntegra?",
-        "answer": "Recuperar o estado das 20h",
+        "answer": "Recuperar o estado das 20h.",
         "choices": [
           "Recuperar o estado das 20h.",
           "Recuperar todas as mudanças até 22h.",
@@ -121,7 +121,7 @@ const quizzes = [
       },
       {
         "prompt": "Quem deve administrar as permissões do SGBD quando uma equipe muda de função?",
-        "answer": "DBA",
+        "answer": "DBA.",
         "choices": [
           "DBA.",
           "Cada usuário final por conta própria.",
@@ -171,7 +171,7 @@ const quizzes = [
       },
       {
         "prompt": "Quem utiliza o sistema para fazer uma matrícula?",
-        "answer": "Usuário final",
+        "answer": "Usuário final.",
         "choices": [
           "Usuário final.",
           "Projetista do banco.",
@@ -195,7 +195,7 @@ const quizzes = [
       },
       {
         "prompt": "Quem desenha a estrutura de entidades antes da implementação?",
-        "answer": "Projetista de dados",
+        "answer": "Projetista de dados.",
         "choices": [
           "Projetista de dados.",
           "Usuário que consulta o relatório.",
@@ -207,7 +207,7 @@ const quizzes = [
       },
       {
         "prompt": "Quem desenvolve o programa que consulta o banco?",
-        "answer": "Analistas e programadores",
+        "answer": "Analistas e programadores.",
         "choices": [
           "Analistas e programadores.",
           "Somente usuários finais.",
@@ -237,7 +237,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma nota deve ficar entre 0 e 10, mesmo em importações. Onde colocar a defesa comum a todos os caminhos?",
-        "answer": "Restrição de integridade no banco",
+        "answer": "Restrição de integridade no banco.",
         "choices": [
           "Restrição de integridade no banco.",
           "Validação apenas no formulário.",
@@ -261,7 +261,7 @@ const quizzes = [
       },
       {
         "prompt": "O projetista discute com usuários quais entidades existem, sem escolher tabelas. Em que nível trabalha?",
-        "answer": "Conceitual",
+        "answer": "Conceitual.",
         "choices": [
           "Conceitual.",
           "Físico.",
@@ -311,7 +311,7 @@ const quizzes = [
       },
       {
         "prompt": "Qual modelo representa dados por tabelas?",
-        "answer": "Relacional",
+        "answer": "Relacional.",
         "choices": [
           "Relacional.",
           "Diagrama de casos de uso.",
@@ -335,7 +335,7 @@ const quizzes = [
       },
       {
         "prompt": "Desenhar Aluno, Curso e Matrícula antes de escolher o SGBD corresponde a qual etapa?",
-        "answer": "Modelagem conceitual",
+        "answer": "Modelagem conceitual.",
         "choices": [
           "Modelagem conceitual.",
           "Restauração de dados.",
@@ -347,7 +347,7 @@ const quizzes = [
       },
       {
         "prompt": "Qual decisão está mais ligada ao baixo nível?",
-        "answer": "Como ordenar registros no armazenamento",
+        "answer": "Como ordenar registros no armazenamento.",
         "choices": [
           "Como ordenar registros no armazenamento.",
           "Se alunos podem cursar disciplinas.",
@@ -377,7 +377,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma biblioteca precisa distinguir exemplares do mesmo título para empréstimos. Qual abstração preserva essa diferença?",
-        "answer": "Separar obra e exemplar identificado",
+        "answer": "Separar obra e exemplar identificado.",
         "choices": [
           "Separar obra e exemplar identificado.",
           "Registrar apenas o título da obra.",
@@ -401,7 +401,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma entidade do MER virou uma nova tabela. Que categoria de linguagem cria essa estrutura?",
-        "answer": "DDL",
+        "answer": "DDL.",
         "choices": [
           "DDL.",
           "DML.",
@@ -451,7 +451,7 @@ const quizzes = [
       },
       {
         "prompt": "Qual linguagem manipula os registros?",
-        "answer": "DML",
+        "answer": "DML.",
         "choices": [
           "DML.",
           "DDL.",
@@ -475,7 +475,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma tabela vazia já tem colunas definidas. O que existe?",
-        "answer": "Esquema definido e instância vazia",
+        "answer": "Esquema definido e instância vazia.",
         "choices": [
           "Esquema definido e instância vazia.",
           "Somente registros, sem esquema.",
@@ -487,7 +487,7 @@ const quizzes = [
       },
       {
         "prompt": "Cadastrar um novo funcionário em uma estrutura pronta é qual operação?",
-        "answer": "DML",
+        "answer": "DML.",
         "choices": [
           "DML.",
           "DDL.",
@@ -517,7 +517,7 @@ const quizzes = [
       },
       {
         "prompt": "Todas as linhas foram removidas por exclusão de registros. A tabela foi mantida. O que ocorreu?",
-        "answer": "O esquema foi preservado e a instância ficou vazia",
+        "answer": "O esquema foi preservado e a instância ficou vazia.",
         "choices": [
           "O esquema foi preservado e a instância ficou vazia.",
           "A tabela deixou de existir.",
@@ -541,7 +541,7 @@ const quizzes = [
       },
       {
         "prompt": "Antes de tornar um campo obrigatório e único, foram encontrados códigos repetidos. Qual ordem é adequada?",
-        "answer": "Corrigir os registros por DML e aplicar a restrição por DDL",
+        "answer": "Corrigir os registros por DML e aplicar a restrição por DDL.",
         "choices": [
           "Corrigir os registros por DML e aplicar a restrição por DDL.",
           "Aplicar a unicidade e manter as duplicatas.",
@@ -591,7 +591,7 @@ const quizzes = [
       },
       {
         "prompt": "O que uma chave identifica?",
-        "answer": "Uma ocorrência da entidade",
+        "answer": "Uma ocorrência da entidade.",
         "choices": [
           "Uma ocorrência da entidade.",
           "A quantidade de atributos.",
@@ -615,7 +615,7 @@ const quizzes = [
       },
       {
         "prompt": "Na analogia com POO, o funcionário Jorge corresponde a quê?",
-        "answer": "Uma instância",
+        "answer": "Uma instância.",
         "choices": [
           "Uma instância.",
           "Uma classe inteira.",
@@ -627,7 +627,7 @@ const quizzes = [
       },
       {
         "prompt": "Um departamento possui número exclusivo e nome repetível. Qual é a chave mais adequada?",
-        "answer": "Número",
+        "answer": "Número.",
         "choices": [
           "Número.",
           "Nome.",
@@ -657,7 +657,7 @@ const quizzes = [
       },
       {
         "prompt": "O código do funcionário só é exclusivo dentro de cada empresa. Qual combinação identifica o funcionário em um cadastro de várias empresas?",
-        "answer": "Identificador da empresa e código do funcionário",
+        "answer": "Identificador da empresa e código do funcionário.",
         "choices": [
           "Identificador da empresa e código do funcionário.",
           "Código do funcionário sozinho.",
@@ -681,7 +681,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma pessoa tem vários telefones e um código exclusivo. Qual escolha evita depender de um atributo multivalorado para identificá-la?",
-        "answer": "Usar o código como chave",
+        "answer": "Usar o código como chave.",
         "choices": [
           "Usar o código como chave.",
           "Usar o primeiro telefone listado.",
@@ -731,7 +731,7 @@ const quizzes = [
       },
       {
         "prompt": "Qual atributo guarda apenas um valor por ocorrência?",
-        "answer": "Univalorado",
+        "answer": "Univalorado.",
         "choices": [
           "Univalorado.",
           "Multivalorado.",
@@ -755,7 +755,7 @@ const quizzes = [
       },
       {
         "prompt": "Nome separado em prenome e sobrenome é qual tipo de atributo quanto à estrutura?",
-        "answer": "Composto",
+        "answer": "Composto.",
         "choices": [
           "Composto.",
           "Simples.",
@@ -767,7 +767,7 @@ const quizzes = [
       },
       {
         "prompt": "A data de nascimento é registrada diretamente. Como classificá-la quanto à origem?",
-        "answer": "Armazenada",
+        "answer": "Armazenada.",
         "choices": [
           "Armazenada.",
           "Derivada da idade a cada acesso.",
@@ -797,7 +797,7 @@ const quizzes = [
       },
       {
         "prompt": "A idade é gravada uma vez e nunca recalculada. Qual problema surge mesmo com o nascimento correto?",
-        "answer": "A idade fica desatualizada após aniversários",
+        "answer": "A idade fica desatualizada após aniversários.",
         "choices": [
           "A idade fica desatualizada após aniversários.",
           "A data de nascimento muda sozinha.",
@@ -821,7 +821,7 @@ const quizzes = [
       },
       {
         "prompt": "Um projeto tem vários funcionários e um funcionário participa de vários projetos. Onde registrar as horas de cada pessoa em cada projeto?",
-        "answer": "Na associação entre ambos",
+        "answer": "Na associação entre ambos.",
         "choices": [
           "Na associação entre ambos.",
           "Como valor único do projeto.",
@@ -961,7 +961,7 @@ const quizzes = [
       },
       {
         "prompt": "Cada empregado deve pertencer a exatamente um setor. Um setor pode estar vazio. Qual é o mínimo de empregados por setor?",
-        "answer": "Zero",
+        "answer": "Zero.",
         "choices": [
           "Zero.",
           "Um.",
@@ -1011,7 +1011,7 @@ const quizzes = [
       },
       {
         "prompt": "Que participação admite nenhuma associação?",
-        "answer": "Opcional",
+        "answer": "Opcional.",
         "choices": [
           "Opcional.",
           "Obrigatória.",
@@ -1035,7 +1035,7 @@ const quizzes = [
       },
       {
         "prompt": "Uma configuração só existe vinculada a uma conta. Que participação a configuração tem nessa relação?",
-        "answer": "Obrigatória",
+        "answer": "Obrigatória.",
         "choices": [
           "Obrigatória.",
           "Opcional.",
@@ -1047,7 +1047,7 @@ const quizzes = [
       },
       {
         "prompt": "Um departamento pode ser criado antes de ter gerente. Qual o mínimo de gerentes na criação?",
-        "answer": "Zero",
+        "answer": "Zero.",
         "choices": [
           "Zero.",
           "Um.",
@@ -1077,7 +1077,7 @@ const quizzes = [
       },
       {
         "prompt": "A conta admite no máximo uma configuração e pode existir sem ela. Toda configuração pertence a uma única conta. Quais são os limites?",
-        "answer": "Conta com 0 a 1 configuração e configuração com 1 conta",
+        "answer": "Conta com 0 a 1 configuração e configuração com 1 conta.",
         "choices": [
           "Conta com 0 a 1 configuração e configuração com 1 conta.",
           "Conta com 1 configuração e configuração com 0 a 1 conta.",
@@ -1101,7 +1101,7 @@ const quizzes = [
       },
       {
         "prompt": "Duas aplicações inserem configurações. Uma aceita salvar sem conta, embora a conta seja obrigatória. Qual solução comum protege o banco?",
-        "answer": "Exigir no SGBD uma referência obrigatória a uma conta existente",
+        "answer": "Exigir no SGBD uma referência obrigatória a uma conta existente.",
         "choices": [
           "Exigir no SGBD uma referência obrigatória a uma conta existente.",
           "Validar apenas a interface mais usada.",
