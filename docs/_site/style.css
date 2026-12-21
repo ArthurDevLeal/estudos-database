@@ -147,3 +147,12 @@ button.primary:hover {background:var(--strong)}
   #practice .actions {font-size:14px}
   #practice .actions button {padding-inline:10px}
 }
+#quizzes a.completed {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#quizzes a.completed::after {
+  content:"";flex:none;width:6px;height:11px;margin:0 4px 4px;
+  border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.deleteControl {display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.deleteControl button {border:1px solid var(--line);padding:0 14px}
+.deleteControl button:last-child {color:#ff999f}
+.light .deleteControl button:last-child {color:#ac2537}

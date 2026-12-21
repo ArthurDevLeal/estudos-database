@@ -85,6 +85,56 @@ function navigationLink(hash, label) {
 navigationLink('#historico', 'Meu histórico');
 for (const topic of quizzes) navigationLink('#quiz-' + topic.id, topic.title);
 
+function markCompleted() {
+  const completed = new Set(records().filter(row => row.finished).map(row => row.topic));
+  for (const link of category.querySelectorAll('a[href^="#quiz-"]')) {
+    const done = completed.has(link.hash.slice(6));
+    link.classList.toggle('completed', done);
+    link.setAttribute('aria-label', link.textContent + (done ? ', concluído' : ''));
+    link.title = done ? 'Concluído' : '';
+  }
+}
+
+function deleteControl(row, title, date) {
+  const controls = document.createElement('div');
+  controls.className = 'deleteControl';
+  const remove = document.createElement('button');
+  remove.textContent = 'Excluir tentativa';
+  remove.setAttribute('aria-label', 'Excluir tentativa de ' + title + ' de ' + date);
+  remove.onclick = () => {
+    const cancel = document.createElement('button');
+    cancel.textContent = 'Cancelar';
+    cancel.onclick = () => {
+      controls.replaceChildren(remove);
+      remove.focus();
+    };
+    const confirm = document.createElement('button');
+    confirm.textContent = 'Sim, excluir';
+    confirm.onclick = () => {
+      const key = prefix + row.id;
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        controls.replaceChildren('Não foi possível excluir a tentativa.', cancel);
+        return;
+      }
+      memory.delete(key);
+      if (attempt?.id === row.id) attempt = null;
+      showHistory();
+      markCompleted();
+      const notice = document.createElement('p');
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Tentativa excluída.';
+      practice.querySelector('h1').after(notice);
+      practice.focus({preventScroll:true});
+    };
+    controls.replaceChildren('Excluir esta tentativa e suas respostas?', cancel, confirm);
+    cancel.focus();
+  };
+  controls.append(remove);
+  return controls;
+}
+
 function points(row) {
   return row.answers.reduce((total, answer) => total + (answer?.grade || 0), 0).toLocaleString('pt-BR');
 }
@@ -118,6 +168,7 @@ function showHistory() {
     link.href = '#quiz-' + topic.id;
     link.textContent = row.finished ? 'Refazer quiz' : 'Continuar na questão ' + (row.step + 1);
     if (!row.finished || !pending.has(row.topic)) entry.append(link);
+    entry.append(deleteControl(row, topic.title, date));
     practice.append(entry);
   }
   warnStorage();
@@ -132,6 +183,7 @@ function finish() {
   attempt.finished = true;
   attempt.updated = Date.now();
   save();
+  markCompleted();
   const next = quizzes[quizzes.indexOf(quiz) + 1];
   practice.innerHTML = `
     <p class="level">${quiz.title}</p>
@@ -318,5 +370,18 @@ function routeQuiz() {
   if (attempt) showQuestion();
   else start();
 }
+window.addEventListener('storage', event => {
+  if (event.key && !event.key.startsWith(prefix)) return;
+  if (event.key) memory.delete(event.key);
+  else memory.clear();
+  markCompleted();
+  if (location.hash === '#historico') showHistory();
+  if (!practice.hidden && attempt && !event.newValue &&
+      (!event.key || event.key === prefix + attempt.id) && location.hash === '#quiz-' + attempt.topic) {
+    attempt = null;
+    location.hash = 'historico';
+  }
+});
+markCompleted();
 window.addEventListener('hashchange', routeQuiz);
 routeQuiz();
