@@ -103,6 +103,7 @@ document.addEventListener('keydown', event => {
 let current;
 let headings = [];
 function update() {
+  if (document.querySelector("main").hidden) return;
   const limit = document.documentElement.scrollHeight - innerHeight;
   progress.style.transform = 'scaleX(' + (limit > 0 ? scrollY / limit : 0) + ')';
   const active = articles.findLast(article => article.getBoundingClientRect().top <= 135) || articles[0];
