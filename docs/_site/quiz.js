@@ -7,165 +7,289 @@ const levels = [
   ...Array(4).fill('Difícil'),
   ...Array(2).fill('Desafio integrado')
 ];
+const prefix = 'estudos-database:quiz:v1:';
+const memory = new Map();
 let quiz;
-let step;
-let score;
-let partial;
+let attempt;
+let storageFailed = false;
 
-for (const topic of quizzes) {
-  const link = document.createElement('a');
-  link.href = '#quiz-' + topic.id;
-  link.textContent = topic.title;
-  category.append(link);
+function save() {
+  const key = prefix + attempt.id;
+  memory.set(key, attempt);
+  try {
+    localStorage.setItem(key, JSON.stringify(attempt));
+  } catch {
+    storageFailed = true;
+    warnStorage();
+  }
 }
 
-function reviewLink() {
-  const heading = reading.querySelector('[id$="--' + quiz.sections[Math.min(step, quiz.sections.length - 1)] + '"]');
-  return heading ? '<a href="#' + heading.id + '">Revisar na anotação</a>' : '';
+function warnStorage() {
+  if (storageFailed && !practice.querySelector('.warning')) {
+    const warning = document.createElement('p');
+    warning.className = 'warning';
+    warning.textContent = 'Armazenamento indisponível. O progresso desta aba pode se perder ao fechar.';
+    practice.prepend(warning);
+  }
+}
+
+function records() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix) || memory.has(key)) continue;
+      try {
+        const row = JSON.parse(localStorage.getItem(key));
+        const topic = quizzes.find(item => item.id === row.topic);
+        if (topic && Array.isArray(row.answers) && row.step >= 0 && row.step < topic.questions.length) {
+          memory.set(key, row);
+        }
+      } catch { continue; }
+    }
+  } catch { storageFailed = true; }
+  return [...memory.values()].sort((a,b) => b.updated - a.updated);
+}
+
+function navigationLink(hash, label) {
+  const link = document.createElement('a');
+  link.href = hash;
+  link.textContent = label;
+  category.append(link);
+}
+navigationLink('#historico', 'Meu histórico');
+for (const topic of quizzes) navigationLink('#quiz-' + topic.id, topic.title);
+
+function points(row) {
+  return row.answers.reduce((total, answer) => total + (answer?.grade || 0), 0).toLocaleString('pt-BR');
+}
+
+function showHistory() {
+  practice.innerHTML = '<h1>Meu histórico</h1><p>As tentativas ficam salvas neste navegador.</p>';
+  const rows = records();
+  if (!rows.length) practice.insertAdjacentHTML('beforeend', '<p>Você ainda não iniciou nenhum quiz.</p>');
+  const pending = new Set(rows.filter(row => !row.finished).map(row => row.topic));
+  for (const row of rows) {
+    const topic = quizzes.find(item => item.id === row.topic);
+    const entry = document.createElement('div');
+    entry.className = 'record';
+    const date = new Date(row.updated).toLocaleString('pt-BR');
+    entry.innerHTML = `<strong>${topic.title}</strong><small>${date}</small>`;
+    if (row.finished) {
+      const details = document.createElement('details');
+      details.innerHTML = `<summary>${points(row)} de ${topic.questions.length} pontos · Ver respostas</summary>`;
+      row.answers.forEach((answer, index) => {
+        const item = document.createElement('p');
+        const title = document.createElement('strong');
+        title.textContent = (index + 1) + '. ' + answer.prompt;
+        item.append(title, answer.skipped ? 'Pulada' : 'Sua resposta · ' + answer.text,
+          document.createElement('br'), 'Gabarito · ' + answer.reference,
+          document.createElement('br'), (answer.grade || 0).toLocaleString('pt-BR') + ' / 1');
+        details.append(item);
+      });
+      entry.append(details);
+    }
+    const link = document.createElement('a');
+    link.href = '#quiz-' + topic.id;
+    link.textContent = row.finished ? 'Refazer quiz' : 'Continuar na questão ' + (row.step + 1);
+    if (!row.finished || !pending.has(row.topic)) entry.append(link);
+    practice.append(entry);
+  }
+  warnStorage();
+}
+
+function start() {
+  attempt = {id: crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2), topic: quiz.id, updated: Date.now(), answers: [], step: 0};
+  showQuestion();
 }
 
 function finish() {
-  const index = quizzes.indexOf(quiz);
-  const next = quizzes[index + 1];
+  attempt.finished = true;
+  attempt.updated = Date.now();
+  save();
+  const next = quizzes[quizzes.indexOf(quiz) + 1];
   practice.innerHTML = `
     <p class="level">${quiz.title}</p>
-    <h1>${score.toLocaleString('pt-BR')} de ${quiz.questions.length} pontos</h1>
-    <p>${partial} respostas parciais · Cada parcial vale meio ponto.</p>
-    <div class="actions"><button class="primary">Refazer quiz</button>
-    ${next ? '<a href="#quiz-' + next.id + '">Próximo quiz · ' + next.title + '</a>' : reviewLink()}</div>`;
-  practice.querySelector('button').onclick = startQuiz;
+    <h1>${points(attempt)} de ${quiz.questions.length} pontos</h1>
+    <p>${attempt.answers.filter(answer => answer.skipped).length} puladas · Cada resposta parcial vale meio ponto.</p>
+    <div class="actions"><button class="primary">Refazer quiz</button><a href="#historico">Meu histórico</a>
+    ${next ? '<a href="#quiz-' + next.id + '">Próximo quiz · ' + next.title + '</a>' : ''}</div>`;
+  practice.querySelector('button').onclick = start;
+  warnStorage();
   practice.focus();
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 function showQuestion() {
-  const {prompt, answer, choices: alternatives, explanation} = quiz.questions[step];
-  const options = [...alternatives];
-  for (let i = options.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [options[i], options[j]] = [options[j], options[i]];
-  }
+  const step = attempt.step;
+  const question = quiz.questions[step];
+  const open = !question.choices.length;
   const following = quizzes[(quizzes.indexOf(quiz) + 1) % quizzes.length];
   const level = step >= 10 ? levels[step] + ' · ' + following.title : levels[step];
+  let response = attempt.answers[step];
+  if (!response) {
+    const options = [...question.choices];
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    response = {prompt: question.prompt, reference: question.answer, options, text: ''};
+    attempt.answers[step] = response;
+  }
+  attempt.updated = Date.now();
   practice.innerHTML = `
-    <p class="level">Quiz · ${quiz.title}</p>
-    <div class="counter">${step + 1} de ${quiz.questions.length} · ${level} · ${options.length ? 'Múltipla escolha' : 'Aberta'}</div>
-    <h1>${prompt}</h1>
+    <div class="quizTitle"><span>Quiz · ${quiz.title}</span><a href="#historico">Meu histórico</a></div>
+    <div class="counter">${step + 1} de ${quiz.questions.length} · ${level} · ${open ? 'Aberta' : 'Múltipla escolha'}</div>
+    <h1>${question.prompt}</h1>
     <div class="options"></div>
     <div role="status"></div>
-    <div class="actions" hidden>
-      <button class="primary">${step === quiz.questions.length - 1 ? 'Ver resultado' : 'Próxima questão'}</button>
-      ${reviewLink()}
+    <div class="grading" hidden></div>
+    <div class="actions">
+      <button class="previous" ${step ? '' : 'disabled'}>Anterior</button>
+      <button class="primary"></button>
     </div>`;
+  const actions = practice.querySelector('.actions');
+  const next = actions.querySelector('.primary');
+  const last = step === quiz.questions.length - 1;
+  const feedback = practice.querySelector('[role=status]');
   const choices = practice.querySelector('.options');
-  const next = practice.querySelector('.primary');
-  next.onclick = () => {
-    step++;
-    if (step === quiz.questions.length) finish();
-    else showQuestion();
-  };
-  if (!options.length) {
-    openAnswer(choices, answer, explanation, next);
+  const grading = practice.querySelector('.grading');
+  const review = reading.querySelector('[id$="--' + quiz.sections[step] + '"]');
+  function sync() {
+    const ready = response.grade !== undefined;
+    next.textContent = ready ? (last ? 'Ver resultado' : 'Próxima questão') :
+      (last ? 'Pular e concluir' : 'Pular questão');
+    if (open && response.text.trim() && !ready) {
+      next.textContent = response.revealed ? 'Continuar sem pontuar' : 'Conferir resposta';
+    }
+    save();
   }
-  options.forEach((option, index) => {
-    const button = document.createElement('button');
-    const letter = document.createElement('span');
-    letter.textContent = 'ABCDE'[index];
-    button.append(letter, option);
-    choices.append(button);
-    button.onclick = () => {
-      const correct = option === answer;
-      if (correct) score++;
-      for (const choice of choices.children) choice.disabled = true;
-      choices.children[options.indexOf(answer)].classList.add('correct');
-      if (!correct) button.classList.add('wrong');
-      const feedback = practice.querySelector('[role=status]');
-      const result = document.createElement('strong');
-      result.textContent = correct ? 'Você acertou!' : 'Resposta correta · ' + answer;
-      feedback.append(result, explanation);
-      next.parentElement.hidden = false;
-      next.focus({preventScroll:true});
-      next.scrollIntoView({block:'nearest'});
+  function showFeedback() {
+    feedback.replaceChildren();
+    const title = document.createElement('strong');
+    title.textContent = open ? 'Resposta de referência' : response.grade ? 'Você acertou!' : 'Resposta correta';
+    feedback.append(title);
+    if (open || !response.grade) feedback.append(question.answer, document.createElement('br'));
+    feedback.append(question.explanation);
+    if (review && !actions.querySelector('a')) {
+      const link = document.createElement('a');
+      link.href = '#' + review.id;
+      link.textContent = 'Revisar na anotação';
+      actions.append(link);
+    }
+    sync();
+  }
+  function reveal() {
+    response.revealed = true;
+    choices.querySelector('textarea').readOnly = true;
+    grading.hidden = false;
+    grading.innerHTML = '<p>Como você avalia sua resposta?</p>';
+    for (const [label,value] of [['Acertei',1],['Acertei em parte',0.5],['Preciso revisar',0]]) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(response.grade === value));
+      button.onclick = () => {
+        response.grade = value;
+        for (const other of grading.querySelectorAll('button')) other.setAttribute('aria-pressed', String(button === other));
+        sync();
+      };
+      grading.append(button);
+    }
+    showFeedback();
+  }
+  if (open) {
+    choices.innerHTML = '<label for="response">Sua resposta</label><textarea id="response" rows="5" placeholder="Explique com suas palavras…"></textarea>';
+    const field = choices.querySelector('textarea');
+    field.value = response.text;
+    field.oninput = () => {
+      response.text = field.value;
+      response.skipped = false;
+      sync();
     };
-  });
+    if (response.revealed) reveal();
+  } else {
+    function mark() {
+      Array.from(choices.children).forEach((button,index) => {
+        button.disabled = true;
+        const option = response.options[index];
+        button.classList.toggle('correct', option === question.answer);
+        button.classList.toggle('wrong', option === response.text && !response.grade);
+      });
+      showFeedback();
+    }
+    response.options.forEach((option,index) => {
+      const button = document.createElement('button');
+      const letter = document.createElement('span');
+      letter.textContent = 'ABCDE'[index];
+      button.append(letter, option);
+      button.onclick = () => {
+        response.text = option;
+        response.skipped = false;
+        response.grade = Number(option === question.answer);
+        mark();
+        next.focus({preventScroll:true});
+        next.scrollIntoView({block:'nearest'});
+      };
+      choices.append(button);
+    });
+    if (response.grade !== undefined) mark();
+  }
+  actions.querySelector('.previous').onclick = () => {
+    attempt.step--;
+    showQuestion();
+  };
+  next.onclick = () => {
+    if (open && response.text.trim() && !response.revealed) {
+      reveal();
+      feedback.scrollIntoView({block:'nearest'});
+      return;
+    }
+    response.skipped = !response.text.trim();
+    if (last) finish();
+    else {
+      attempt.step++;
+      showQuestion();
+    }
+  };
+  sync();
   practice.focus();
-  window.scrollTo(0, 0);
-}
-
-function startQuiz() {
-  score = 0;
-  partial = 0;
-  step = 0;
-  showQuestion();
+  window.scrollTo(0,0);
 }
 
 function routeQuiz() {
   const topic = quizzes.find(item => location.hash === '#quiz-' + item.id);
-  if (!topic && reading.hidden === false) return;
-  reading.hidden = Boolean(topic);
-  practice.hidden = !topic;
-  document.querySelector('aside').hidden = Boolean(topic);
-  progress.hidden = Boolean(topic);
+  const historyPage = location.hash === '#historico';
+  const active = Boolean(topic || historyPage);
+  if (!active && !reading.hidden) return;
+  reading.hidden = active;
+  practice.hidden = !active;
+  document.querySelector('aside').hidden = active;
+  progress.hidden = active;
   for (const link of category.querySelectorAll('a')) {
     const selected = link.hash === location.hash;
     link.classList.toggle('active', selected);
     if (selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  if (topic) {
-    category.open = true;
-    for (const link of links) {
-      link.classList.remove('active');
-      link.removeAttribute('aria-current');
-    }
-    current = null;
-    if (quiz !== topic) {
-      quiz = topic;
-      startQuiz();
-    } else {
-      practice.focus();
-      window.scrollTo(0, 0);
-    }
-  } else {
-    const target = document.getElementById(location.hash.slice(1)) || reading;
-    target.scrollIntoView();
+  if (!active) {
+    (document.getElementById(location.hash.slice(1)) || reading).scrollIntoView();
     update();
+    return;
   }
+  category.open = true;
+  for (const link of links) {
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  }
+  current = null;
+  if (historyPage) {
+    showHistory();
+    practice.focus();
+    window.scrollTo(0,0);
+    return;
+  }
+  quiz = topic;
+  attempt = records().find(row => row.topic === topic.id && !row.finished);
+  if (attempt) showQuestion();
+  else start();
 }
 window.addEventListener('hashchange', routeQuiz);
 routeQuiz();
-
-function openAnswer(container, answer, explanation, next) {
-  container.innerHTML = `
-    <label for="response">Sua resposta</label>
-    <textarea id="response" rows="5" placeholder="Explique com suas palavras…"></textarea>
-    <button class="primary" disabled>Conferir resposta</button>`;
-  const field = container.querySelector('textarea');
-  const check = container.querySelector('button');
-  field.oninput = () => { check.disabled = !field.value.trim(); };
-  check.onclick = () => {
-    field.readOnly = true;
-    check.hidden = true;
-    const feedback = practice.querySelector('[role=status]');
-    feedback.innerHTML = '<strong>Resposta de referência</strong>';
-    feedback.append(answer.replace(/([^.!?])$/, "$1."), ' ', explanation);
-    const grading = document.createElement('div');
-    grading.className = 'grading';
-    grading.innerHTML = '<p>Como você avalia sua resposta?</p>';
-    feedback.after(grading);
-    for (const [label, value] of [['Acertei', 1], ['Acertei em parte', 0.5], ['Preciso revisar', 0]]) {
-      const button = document.createElement('button');
-      button.textContent = label;
-      button.onclick = () => {
-        score += value;
-        if (value === 0.5) partial++;
-        grading.textContent = label;
-        next.parentElement.hidden = false;
-        next.focus();
-      };
-      grading.append(button);
-    }
-    grading.querySelector('button').focus();
-    feedback.scrollIntoView({block:'nearest'});
-  };
-}

@@ -132,3 +132,18 @@ button.primary:hover {background:var(--strong)}
 .grading p {width:100%;margin:0}
 .grading button {border:1px solid var(--line);color:var(--accent);padding:0 14px}
 .grading button:hover {background:var(--selected)}
+.quizTitle {display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:20px}
+.record {padding:22px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.record small {display:block;color:var(--muted);margin-bottom:12px}
+.record summary {padding:0;color:var(--accent);font-size:13px;text-transform:none;letter-spacing:0}
+.record details {margin-bottom:12px}
+.grading button[aria-pressed=true] {background:var(--selected);border-color:var(--accent)}
+.actions .previous {border:1px solid var(--line);padding:0 12px}
+.actions .previous:disabled {opacity:.5;cursor:default}
+#practice .actions {position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:10px}
+#practice [role=status] {scroll-margin-bottom:130px}
+#practice .actions a {margin-left:auto}
+@media(max-width:500px){
+  #practice .actions {font-size:14px}
+  #practice .actions button {padding-inline:10px}
+}
