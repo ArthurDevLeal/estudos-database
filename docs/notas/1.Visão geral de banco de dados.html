@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.Visão geral de banco de dados</title>
+<link rel="stylesheet" href="../_site/style.css">
+</head>
+<body>
+<header><nav><a href="../index.html">Estudos de Banco de Dados</a></nav></header>
+<main><article><h1>1.Visão geral de banco de dados</h1><h2 id="conceito-de-banco-de-dados">Conceito de Banco de Dados</h2>
+<p>O objetivo de um banco de dados é armazenar dados para que possam ser recuperados posteriormente.</p>
+<p>Um banco de dados é uma coleção de dados que representam informações do mundo real e que precisam ser armazenados.</p>
+<h2 id="sgbd-sistema-gerenciador-de-banco-de-dados">SGBD — Sistema Gerenciador de Banco de Dados</h2>
+<p>Um <strong>SGBD</strong> é um sistema gerenciador de banco de dados que facilita a utilização e o gerenciamento de bancos de dados.</p>
+<h3 id="aplicacoes-com-e-sem-sgbd">Aplicações com e sem SGBD</h3>
+<ul>
+<li>
+<p><strong>Sem SGBD:</strong> a aplicação precisa lidar diretamente com os dados e realizar manualmente todo o seu controle e gerenciamento.</p>
+</li>
+<li>
+<p><strong>Com SGBD:</strong> a aplicação não precisa realizar todo o controle manual dos dados, pois grande parte desse trabalho é realizada pelo próprio SGBD.</p>
+</li>
+</ul>
+<p>Um SGBD permite que as operações sobre os dados aconteçam independentemente de quem está consumindo esses dados, podendo ser realizadas diretamente pelo próprio SGBD.</p>
+<h2 id="abstracao-de-dados">Abstração de Dados</h2>
+<p>A abstração de dados consiste em representar conceitualmente os dados que serão utilizados no banco de dados para, futuramente, implementá-los em um SGBD.</p>
+<p>É semelhante ao conceito de abstração da <strong>Programação Orientada a Objetos (POO)</strong>, em que uma classe é simplificada para representar apenas os atributos e características necessários.</p>
+<h2 id="usuarios-de-um-sgbd">Usuários de um SGBD</h2>
+<ul>
+<li>
+<p><strong>DBA (Database Administrator):</strong> administrador do banco de dados.</p>
+</li>
+<li>
+<p><strong>Designers:</strong> projetistas do banco de dados.</p>
+</li>
+<li>
+<p><strong>Analistas e programadores:</strong> responsáveis por desenvolver os programas que acessarão os dados.</p>
+</li>
+<li>
+<p><strong>Usuários finais:</strong> utilizadores do sistema.</p>
+</li>
+</ul>
+<h2 id="vantagens-de-um-sgbd">Vantagens de um SGBD</h2>
+<ul>
+<li>
+<p><strong>Controle de redundância:</strong> os dados utilizados em diferentes locais são gerenciados de forma a reduzir redundâncias e garantir maior consistência dos dados.</p>
+</li>
+<li>
+<p><strong>Controle de acesso e segurança:</strong> oferece mecanismos de segurança e controle de acesso, sem a necessidade de desenvolvê-los do zero.</p>
+</li>
+<li>
+<p><strong>Facilidade de utilização:</strong> permite realizar operações de maneira simplificada, utilizando recursos oferecidos pelo próprio sistema, seja visualmente ou por meio de programas integrados.</p>
+</li>
+<li>
+<p><strong>Eficiência nas consultas:</strong> permite realizar consultas ao banco de dados de maneira eficiente, sem a necessidade de implementar manualmente toda a lógica de busca dos dados na aplicação.</p>
+</li>
+<li>
+<p><strong>Backup e recuperação de dados:</strong> oferece mecanismos eficientes de backup e recuperação de dados, permitindo automatizar processos periódicos.</p>
+</li>
+<li>
+<p><strong>Integridade dos dados:</strong> permite estabelecer restrições para garantir a integridade dos dados, impedindo operações indevidas, como a exclusão de registros que não poderiam ser excluídos.</p>
+</li>
+</ul>
+<h2 id="modelo-de-dados">Modelo de dados</h2>
+<ul>
+<li>
+<p><strong>Modelo de alto nível:</strong> O modelo mais próximo de como  os usuários utilizam os dados, como por exemplo o modelo de entidade e relacionamento, semelhante ao de POO. É apenas um conceito, tudo que deve ser armazenado e salvo.</p>
+</li>
+<li>
+<p><strong>Modelo de baixo nível:</strong> A maneira que os dados vão ser organizados e ordenados no banco de dados e o seu tipo, não e tao conceitual, e sim algo mais preso ao SGBD</p>
+</li>
+<li>
+<p><strong>Modelo de dados de representação:</strong> Forma de como os dados vão serem implementados e interagir entre si, como por exemplo o modelo relacional.</p>
+</li>
+</ul>
+<h2 id="esquemas-instancias-e-estado-do-banco-de-dados">Esquemas, instâncias e estado do banco de dados</h2>
+<ul>
+<li>
+<p><strong>Esquema:</strong> Estrutura do banco de dados, apenas o modelo de como o banco de dados deve ser moldado</p>
+</li>
+<li>
+<p><strong>Instância:</strong> Os dados armazenados em um momento do tempo.</p>
+</li>
+</ul>
+<h2 id="linguagens">Linguagens</h2>
+<ul>
+<li>
+<p><strong>DDL</strong>: Normalmente utilizada para definir o esquema do banco de dados.</p>
+</li>
+<li>
+<p><strong>DML</strong>: Linguagem de manipulação de dados</p>
+</li>
+</ul>
+<p><a href="2.Modelo%20Entidade-Relacionamento%20%28MER%29.html">2.Modelo Entidade-Relacionamento (MER)</a></p></article></main>
+</body>
+</html>

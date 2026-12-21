@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.Modelo Entidade-Relacionamento (MER)</title>
+<link rel="stylesheet" href="../_site/style.css">
+</head>
+<body>
+<header><nav><a href="../index.html">Estudos de Banco de Dados</a></nav></header>
+<main><article><h1>2.Modelo Entidade-Relacionamento (MER)</h1><p>Trata-se de um modelo de organização e armazenamento dos dados.</p>
+<h2 id="exemplo-de-modelagem">Exemplo de Modelagem</h2>
+<p>Em uma empresa:</p>
+<ul>
+<li>Cada departamento possui nome e número exclusivo.</li>
+<li>Um funcionário gerencia um departamento, e a data de início desse trabalho deve ser registrada.</li>
+<li>Um mesmo departamento pode estar localizado em diferentes prédios.</li>
+<li>Um departamento possui vários empregados que controlam vários projetos.</li>
+</ul>
+<h2 id="diagrama-er">Diagrama ER</h2>
+<p>O diagrama ER é uma forma de notação gráfica utilizada para representar um Modelo Entidade-Relacionamento (MER).</p>
+<h3 id="entidades">Entidades</h3>
+<ul>
+<li><strong>Entidade forte:</strong> objeto básico do MER que representa algo do mundo real, como um usuário ou um produto.</li>
+<li><strong>Entidade fraca:</strong> entidade que depende de uma entidade forte.</li>
+</ul>
+<blockquote>
+<p><strong>Observação:</strong> as entidades geralmente são descritas por meio de suas propriedades. Por exemplo, um usuário é descrito pelo nome, senha e e-mail, e não pela definição do que é um usuário.</p>
+</blockquote>
+<p><strong>Exemplo:</strong> na modelagem da empresa, o departamento é uma entidade, pois representa uma informação do mundo real que deve ser modelada no sistema.</p>
+<p><img src="../anexos/Dados/Pasted%20image%2020261221110858.png" alt="Pasted image 20261221110858" loading="lazy"></p>
+<h3 id="atributos">Atributos</h3>
+<p>Um atributo é uma propriedade que descreve uma entidade, de maneira semelhante à POO.</p>
+<p><strong>Exemplo:</strong> o nome do funcionário é um atributo da entidade Funcionário.</p>
+<p><img src="../anexos/Dados/Pasted%20image%2020261221110843.png" alt="Pasted image 20261221110843" loading="lazy"></p>
+<h4 id="tipos-de-atributos">Tipos de Atributos</h4>
+<ul>
+<li>
+<p><strong>Simples:</strong> atributo com apenas uma informação (ident, dt_nasc, endereço, salário, sexo).</p>
+</li>
+<li>
+<p><strong>Composto:</strong> atributo formado por outros atributos (nome).</p>
+<p><span class="missing">Pasted image 20261221111151.png (indisponível)</span></p>
+</li>
+<li>
+<p><strong>Univalorado:</strong> possui apenas um valor (dt_nasc, salário).</p>
+</li>
+<li>
+<p><strong>Multivalorado:</strong> pode possuir vários valores (endereço).</p>
+</li>
+<li>
+<p><strong>Armazenado:</strong> atributo efetivamente armazenado no banco de dados.</p>
+</li>
+<li>
+<p><strong>Derivado:</strong> atributo obtido a partir de outro atributo (idade derivada de dt_nasc).</p>
+</li>
+</ul>
+<h3 id="instancia-e-esquema">Instância e Esquema</h3>
+<p>Fazendo uma comparação com a Programação Orientada a Objetos (POO):</p>
+<ul>
+<li><strong>Esquema:</strong> semelhante à classe na POO, representa o tipo de entidade criado, como Funcionário.</li>
+<li><strong>Instância:</strong> semelhante ao objeto na POO, representa uma ocorrência da entidade.</li>
+</ul>
+<p><strong>Exemplo de instâncias da entidade Funcionário:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Salário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jorge</td>
+<td>5.000</td>
+</tr>
+<tr>
+<td>Ana</td>
+<td>5.500</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chaves">Chaves</h3>
+<p>Uma chave é um atributo que assume um valor distinto para identificar unicamente uma entidade, como um UUID.</p></article></main>
+</body>
+</html>
