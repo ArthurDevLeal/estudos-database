@@ -10,7 +10,7 @@ const progress = document.querySelector('#progress');
 
 function setTheme(light) {
   document.documentElement.classList.toggle('light', light);
-  theme.textContent = light ? '☾' : '☼';
+  theme.setAttribute('aria-label', light ? 'Usar tema escuro' : 'Usar tema claro');
 }
 setTheme(localStorage.getItem('db-theme') === 'light');
 theme.onclick = () => {
@@ -21,6 +21,7 @@ theme.onclick = () => {
 
 function showMenu(open) {
   notes.classList.toggle('open', open);
+  document.querySelector('#shade').hidden = !open;
   menu.setAttribute('aria-expanded', open);
   menu.setAttribute('aria-label', open ? 'Fechar notas' : 'Abrir notas');
 }
@@ -46,34 +47,57 @@ for (const article of articles) {
 function normalize(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
-const texts = new Map(articles.map(article => [article.id, normalize(article.textContent)]));
-search.oninput = () => {
-  const term = normalize(search.value.trim());
-  for (const link of links) link.hidden = !texts.get(link.hash.slice(1)).includes(term);
-  for (const group of notes.querySelectorAll('details')) {
-    group.hidden = !group.querySelector('a:not([hidden])');
-    if (term) group.open = true;
+const dialog = document.querySelector('dialog');
+const results = document.querySelector('#results');
+const sections = [];
+for (const article of articles) {
+  let section;
+  for (const node of article.children) {
+    if (node.matches('h1,h2[id],h3[id]')) {
+      section = {id: node.id || article.id, title: node.textContent, text: ''};
+      sections.push(section);
+    }
+    if (section) section.text += ' ' + node.textContent;
   }
-  notes.querySelector('p').hidden = links.some(link => !link.hidden);
-  if (term) showMenu(true);
+}
+function renderResults() {
+  const term = normalize(search.value.trim());
+  results.replaceChildren();
+  for (const section of sections) {
+    const position = normalize(section.text).indexOf(term);
+    if (position < 0) continue;
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.textContent = section.title;
+    if (term && !normalize(section.title).includes(term)) {
+      const excerpt = document.createElement('small');
+      excerpt.textContent = section.text.slice(Math.max(0, position - 42), position + 85);
+      link.append(excerpt);
+    }
+    results.append(link);
+  }
+  if (!results.childElementCount) results.textContent = 'Nenhum resultado';
+}
+function openSearch() {
+  showMenu(false);
+  renderResults();
+  dialog.showModal();
+  search.select();
+}
+document.querySelector('#find').onclick = openSearch;
+document.querySelector('#close').onclick = () => dialog.close();
+document.querySelector('#shade').onclick = () => showMenu(false);
+results.onclick = event => {
+  if (event.target.closest('a')) dialog.close();
 };
-search.onfocus = () => showMenu(true);
+search.oninput = renderResults;
 document.addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
-    search.focus();
-    search.select();
+    openSearch();
   }
-  if (event.key === 'Escape') {
-    search.value = '';
-    search.oninput();
-    search.blur();
-    showMenu(false);
-  }
-  if (event.target === search && event.key === 'Enter') {
-    notes.querySelector('a:not([hidden])')?.click();
-    search.blur();
-  }
+  if (event.key === 'Escape') showMenu(false);
+  if (event.target === search && event.key === 'Enter') results.querySelector('a')?.click();
 });
 
 let current;
@@ -86,7 +110,10 @@ function update() {
   if (current !== active) {
     current = active;
     for (const link of links) {
-      link.classList.toggle('active', link.hash === '#' + active.id);
+      const selected = link.hash === '#' + active.id;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
     }
     headings = [...active.querySelectorAll('h2[id],h3[id]')];
     outline.replaceChildren(...headings.map(heading => {
@@ -98,7 +125,7 @@ function update() {
     }));
     outline.parentElement.hidden = !headings.length;
   }
-  const section = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 140);
+  const section = Math.max(0, headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 140));
   Array.from(outline.children).forEach((link, index) => link.classList.toggle('active', index === section));
 }
 window.addEventListener('scroll', update, {passive: true});

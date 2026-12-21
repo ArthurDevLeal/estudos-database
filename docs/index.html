@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de Dados · Caderno de estudos</title>
-<link rel="stylesheet" href="_site/style.css">
-<script defer src="_site/reader.js"></script>
+<link rel="stylesheet" href="_site/style.css?v=3">
+<script defer src="_site/reader.js?v=3"></script>
 </head>
 <body>
+<a class="skip" href="#reading">Ir para o conteúdo</a>
 <header><div class="bar">
-<button id="menu" aria-label="Abrir notas" aria-controls="notes" aria-expanded="false">☰</button>
+<button id="menu" aria-label="Abrir notas" aria-controls="notes" aria-expanded="false"><i></i></button>
 <a class="brand" href="./"><i aria-hidden="true"></i>Banco de Dados</a>
-<label class="search"><input type="search" aria-label="Buscar nas notas" placeholder="Buscar nas notas"><kbd>Ctrl K</kbd></label>
-<button id="theme" aria-label="Alternar tema" title="Alternar tema">☼</button>
+<button id="find" aria-label="Buscar nas notas"><i></i><span>Buscar nas notas</span><kbd>Ctrl K</kbd></button>
+<button id="theme" aria-label="Alternar tema"><i></i></button>
 </div><div id="progress"></div></header>
+<dialog aria-label="Busca"><div class="field"><input type="search" aria-label="Buscar nas notas" placeholder="Buscar por título ou conteúdo" autofocus><button id="close">Esc</button></div><div id="results"></div></dialog>
+<button id="shade" aria-label="Fechar menu" hidden></button>
 <div class="layout">
-<nav id="notes" aria-label="Notas"><details open><summary>Anotações</summary><a href="#nota-2bfd6982d878c0d1">Visão geral de banco de dados</a><a href="#nota-f20e10acb6b5ea9a">Modelo Entidade-Relacionamento (MER)</a></details><p hidden>Sem resultados</p></nav>
-<main><article id="nota-2bfd6982d878c0d1" data-path="notas/1.Vis%C3%A3o%20geral%20de%20banco%20de%20dados.html"><h1>Visão geral de banco de dados</h1><h2 id="conceito-de-banco-de-dados">Conceito de Banco de Dados</h2>
+<nav id="notes" aria-label="Notas"><details open><summary>Anotações</summary><a href="#nota-2bfd6982d878c0d1">Visão geral de banco de dados</a><a href="#nota-f20e10acb6b5ea9a">Modelo Entidade-Relacionamento (MER)</a></details></nav>
+<main id="reading" tabindex="-1"><article id="nota-2bfd6982d878c0d1" data-path="notas/1.Vis%C3%A3o%20geral%20de%20banco%20de%20dados.html"><h1>Visão geral de banco de dados</h1><h2 id="conceito-de-banco-de-dados">Conceito de Banco de Dados</h2>
 <p>O objetivo de um banco de dados é armazenar dados para que possam ser recuperados posteriormente.</p>
 <p>Um banco de dados é uma coleção de dados que representam informações do mundo real e que precisam ser armazenados.</p>
 <h2 id="sgbd-sistema-gerenciador-de-banco-de-dados">SGBD — Sistema Gerenciador de Banco de Dados</h2>
