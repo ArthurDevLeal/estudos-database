@@ -178,35 +178,47 @@
 <p>Uma chave é um atributo que assume um valor distinto para identificar unicamente uma entidade, como um UUID.</p>
 <h3 id="relacionamentos">Relacionamentos</h3>
 <p>Representa as associações existentes entre as entidades, geralmente as relações ocorrem por ações que envolvem as entidades.</p>
-<p><em>Um exemplo é o ato do funcionario ==🔴gerencia== um DP e o Dp ==🔴possui== varios empregados e ==🔴controla== varios projetos</em></p>
-<p><span class="missing">Pasted image 20261221131514.png (indisponível)</span></p>
-<p>Um tipo de relacionamento R entre n entidades E1,E2,...,En é um conjunto de associações entre entidades.</p>
-<p><span class="missing">Pasted image 20261221131605.png (indisponível)</span></p>
+<blockquote>
+<p><em>Um exemplo é o ato do funcionario </em><em>gerencia</em><em> um DP e o Dp </em><em>possui</em><em> varios empregados e </em><em>controla</em><em> varios projetos</em></p>
+</blockquote>
+<p><img src="anexos/Dados/Pasted%20image%2020261221131514.png" alt="Pasted image 20261221131514" loading="lazy"></p>
+<p>Um tipo de relacionamento R entre n entidades E1, E2, ..., En é um conjunto de associações entre entidades.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221131605.png" alt="Pasted image 20261221131605" loading="lazy"></p>
+<blockquote>
 <p><em>O funcionário e1 se relaciona com d1 por meio de r1</em></p>
-<p><strong>Relacionamento recursivo</strong>
-Quando uma entidade se relaciona com diferentes entidades e possui diferentes funcionalidades dependendo da sua relação.
-<span class="missing">Pasted image 20261221132139.png (indisponível)</span></p>
-<p><span class="missing">Pasted image 20261221132645.png (indisponível)</span>
-<em>Cada funcionario so pode ser supervisionado por um só mas pode supervisionar varios</em></p>
+</blockquote>
+<h4 id="relacionamento-recursivo">Relacionamento recursivo</h4>
+<p>Quando uma entidade se relaciona com diferentes entidades e possui diferentes funcionalidades dependendo da sua relação.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132139.png" alt="Pasted image 20261221132139" loading="lazy"></p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132645.png" alt="Pasted image 20261221132645" loading="lazy"></p>
+<blockquote>
+<p><em>Cada funcionario so pode ser supervisionado por um só mas pode supervisionar varios</em></p>
+</blockquote>
 <h3 id="cardinalidade">Cardinalidade</h3>
-<p>Especifica o núimero máximod e instancias de relacionamento que se pode existir
-- 1:1
-<span class="missing">Pasted image 20261221132254.png (indisponível)</span>
-- 1:N
- <span class="missing">Pasted image 20261221132410.png (indisponível)</span>
-- M:N
-<span class="missing">Pasted image 20261221132528.png (indisponível)</span></p>
-<p><strong>Restrição de participação</strong>
-Condição para que se aquela entidade necessita de uma relação para existir ou não.</p>
+<p>Especifica o núimero máximod e instancias de relacionamento que se pode existir</p>
+<h4 id="11">1:1</h4>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132254.png" alt="Pasted image 20261221132254" loading="lazy"></p>
+<h4 id="1n">1:N</h4>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132410.png" alt="Pasted image 20261221132410" loading="lazy"></p>
+<h4 id="mn">M:N</h4>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132528.png" alt="Pasted image 20261221132528" loading="lazy"></p>
+<h3 id="restricao-de-participacao">Restrição de participação</h3>
+<p>Condição para que se aquela entidade necessita de uma relação para existir ou não.</p>
+<blockquote>
 <p><em>Exemplo é uma parte de configuração da conta de um usuario é necessário que a configuração tenha um usuário ou seja depende da existencia de um usuario ter uma configuração</em></p>
-<p><span class="missing">Pasted image 20261221132946.png (indisponível)</span></p>
+</blockquote>
+<p><img src="anexos/Dados/Pasted%20image%2020261221132946.png" alt="Pasted image 20261221132946" loading="lazy"></p>
+<blockquote>
 <p><em>N funcionario trabalha obrigatoriamente para um DP e um DP é gerenciado obrigatoriamente por um funcionário.</em></p>
-<p><strong>Relacionamento com atributos</strong>
-Quando é necessário salvar ou atualizar um atributo quando há uma relação entre duas entidades.</p>
-<p><span class="missing">Pasted image 20261221133133.png (indisponível)</span></p>
+</blockquote>
+<h3 id="relacionamento-com-atributos">Relacionamento com atributos</h3>
+<p>Quando é necessário salvar ou atualizar um atributo quando há uma relação entre duas entidades.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221133133.png" alt="Pasted image 20261221133133" loading="lazy"></p>
+<blockquote>
 <p><em>Um funcionário precisa slvar a data que comecou a gerencias o DP e um funcionário deve salvar a quantidade de horas que trabalha em cada projeto.</em></p>
-<h4 id="exemplo-geral-de-mer">Exemplo Geral de MER</h4>
-<p><span class="missing">Pasted image 20261221133249.png (indisponível)</span></p></article></main>
+</blockquote>
+<h3 id="exemplo-geral-de-mer">Exemplo Geral de MER</h3>
+<p><img src="anexos/Dados/Pasted%20image%2020261221133249.png" alt="Pasted image 20261221133249" loading="lazy"></p></article></main>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
 </body></html>
