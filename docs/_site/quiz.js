@@ -10,6 +10,7 @@ const levels = [
 let quiz;
 let step;
 let score;
+let partial;
 
 for (const topic of quizzes) {
   const link = document.createElement('a');
@@ -19,7 +20,7 @@ for (const topic of quizzes) {
 }
 
 function reviewLink() {
-  const heading = reading.querySelector('[id$="--' + quiz.section + '"]');
+  const heading = reading.querySelector('[id$="--' + quiz.sections[Math.min(step, quiz.sections.length - 1)] + '"]');
   return heading ? '<a href="#' + heading.id + '">Revisar na anotação</a>' : '';
 }
 
@@ -28,7 +29,8 @@ function finish() {
   const next = quizzes[index + 1];
   practice.innerHTML = `
     <p class="level">${quiz.title}</p>
-    <h1>${score} de ${quiz.questions.length} acertos</h1>
+    <h1>${score.toLocaleString('pt-BR')} de ${quiz.questions.length} pontos</h1>
+    <p>${partial} respostas parciais · Cada parcial vale meio ponto.</p>
     <div class="actions"><button class="primary">Refazer quiz</button>
     ${next ? '<a href="#quiz-' + next.id + '">Próximo quiz · ' + next.title + '</a>' : reviewLink()}</div>`;
   practice.querySelector('button').onclick = startQuiz;
@@ -37,8 +39,8 @@ function finish() {
 }
 
 function showQuestion() {
-  const [question, answer, other, last, explanation] = quiz.questions[step];
-  const options = [answer, other, last];
+  const {prompt, answer, choices: alternatives, explanation} = quiz.questions[step];
+  const options = [...alternatives];
   for (let i = options.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [options[i], options[j]] = [options[j], options[i]];
@@ -47,8 +49,8 @@ function showQuestion() {
   const level = step >= 10 ? levels[step] + ' · ' + following.title : levels[step];
   practice.innerHTML = `
     <p class="level">Quiz · ${quiz.title}</p>
-    <div class="counter">${step + 1} de ${quiz.questions.length} · ${level}</div>
-    <h1>${question}</h1>
+    <div class="counter">${step + 1} de ${quiz.questions.length} · ${level} · ${options.length ? 'Múltipla escolha' : 'Aberta'}</div>
+    <h1>${prompt}</h1>
     <div class="options"></div>
     <div role="status"></div>
     <div class="actions" hidden>
@@ -62,10 +64,13 @@ function showQuestion() {
     if (step === quiz.questions.length) finish();
     else showQuestion();
   };
+  if (!options.length) {
+    openAnswer(choices, answer, explanation, next);
+  }
   options.forEach((option, index) => {
     const button = document.createElement('button');
     const letter = document.createElement('span');
-    letter.textContent = 'ABC'[index];
+    letter.textContent = 'ABCDE'[index];
     button.append(letter, option);
     choices.append(button);
     button.onclick = () => {
@@ -89,6 +94,7 @@ function showQuestion() {
 
 function startQuiz() {
   score = 0;
+  partial = 0;
   step = 0;
   showQuestion();
 }
@@ -128,3 +134,38 @@ function routeQuiz() {
 }
 window.addEventListener('hashchange', routeQuiz);
 routeQuiz();
+
+function openAnswer(container, answer, explanation, next) {
+  container.innerHTML = `
+    <label for="response">Sua resposta</label>
+    <textarea id="response" rows="5" placeholder="Explique com suas palavras…"></textarea>
+    <button class="primary" disabled>Conferir resposta</button>`;
+  const field = container.querySelector('textarea');
+  const check = container.querySelector('button');
+  field.oninput = () => { check.disabled = !field.value.trim(); };
+  check.onclick = () => {
+    field.readOnly = true;
+    check.hidden = true;
+    const feedback = practice.querySelector('[role=status]');
+    feedback.innerHTML = '<strong>Resposta de referência</strong>';
+    feedback.append(answer.replace(/([^.!?])$/, "$1."), ' ', explanation);
+    const grading = document.createElement('div');
+    grading.className = 'grading';
+    grading.innerHTML = '<p>Como você avalia sua resposta?</p>';
+    feedback.after(grading);
+    for (const [label, value] of [['Acertei', 1], ['Acertei em parte', 0.5], ['Preciso revisar', 0]]) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.onclick = () => {
+        score += value;
+        if (value === 0.5) partial++;
+        grading.textContent = label;
+        next.parentElement.hidden = false;
+        next.focus();
+      };
+      grading.append(button);
+    }
+    grading.querySelector('button').focus();
+    feedback.scrollIntoView({block:'nearest'});
+  };
+}

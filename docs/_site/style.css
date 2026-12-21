@@ -125,3 +125,10 @@ button.primary:hover {background:var(--strong)}
   #practice {width:calc(100% - 40px);padding:28px 0 64px}
   .options button {padding:12px;gap:10px}
 }
+.options textarea {width:100%;font:inherit;resize:vertical;padding:14px;border-radius:8px;border:1px solid var(--muted);background:var(--panel);color:var(--strong)}
+.options button.primary {justify-self:start;color:var(--bg);background:var(--accent);padding:10px 18px}
+.options button.primary:disabled {opacity:.55;cursor:default}
+.grading {display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.grading p {width:100%;margin:0}
+.grading button {border:1px solid var(--line);color:var(--accent);padding:0 14px}
+.grading button:hover {background:var(--selected)}
