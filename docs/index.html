@@ -3,11 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anotações · Estudos de Banco de Dados</title>
+<title>Banco de Dados · Caderno de estudos</title>
 <link rel="stylesheet" href="_site/style.css">
+<script defer src="_site/reader.js"></script>
 </head>
 <body>
-<header><nav><a href="index.html">Estudos de Banco de Dados</a></nav></header>
-<main><h1>Anotações</h1><ul class="notes"><li><a href="notas/1.Vis%C3%A3o%20geral%20de%20banco%20de%20dados.html">1.Visão geral de banco de dados</a></li><li><a href="notas/2.Modelo%20Entidade-Relacionamento%20%28MER%29.html">2.Modelo Entidade-Relacionamento (MER)</a></li></ul></main>
-</body>
-</html>
+<header><div class="bar">
+<button id="menu" aria-label="Abrir notas" aria-controls="notes" aria-expanded="false">☰</button>
+<a class="brand" href="./"><i aria-hidden="true"></i>Banco de Dados</a>
+<label class="search"><input type="search" aria-label="Buscar nas notas" placeholder="Buscar nas notas"><kbd>Ctrl K</kbd></label>
+<button id="theme" aria-label="Alternar tema" title="Alternar tema">☼</button>
+</div><div id="progress"></div></header>
+<div class="layout">
+<nav id="notes" aria-label="Notas"><details open><summary>Anotações</summary><a href="#nota-2bfd6982d878c0d1">Visão geral de banco de dados</a><a href="#nota-f20e10acb6b5ea9a">Modelo Entidade-Relacionamento (MER)</a></details><p hidden>Sem resultados</p></nav>
+<main><article id="nota-2bfd6982d878c0d1" data-path="notas/1.Vis%C3%A3o%20geral%20de%20banco%20de%20dados.html"><h1>Visão geral de banco de dados</h1><h2 id="conceito-de-banco-de-dados">Conceito de Banco de Dados</h2>
+<p>O objetivo de um banco de dados é armazenar dados para que possam ser recuperados posteriormente.</p>
+<p>Um banco de dados é uma coleção de dados que representam informações do mundo real e que precisam ser armazenados.</p>
+<h2 id="sgbd-sistema-gerenciador-de-banco-de-dados">SGBD — Sistema Gerenciador de Banco de Dados</h2>
+<p>Um <strong>SGBD</strong> é um sistema gerenciador de banco de dados que facilita a utilização e o gerenciamento de bancos de dados.</p>
+<h3 id="aplicacoes-com-e-sem-sgbd">Aplicações com e sem SGBD</h3>
+<ul>
+<li>
+<p><strong>Sem SGBD:</strong> a aplicação precisa lidar diretamente com os dados e realizar manualmente todo o seu controle e gerenciamento.</p>
+</li>
+<li>
+<p><strong>Com SGBD:</strong> a aplicação não precisa realizar todo o controle manual dos dados, pois grande parte desse trabalho é realizada pelo próprio SGBD.</p>
+</li>
+</ul>
+<p>Um SGBD permite que as operações sobre os dados aconteçam independentemente de quem está consumindo esses dados, podendo ser realizadas diretamente pelo próprio SGBD.</p>
+<h2 id="abstracao-de-dados">Abstração de Dados</h2>
+<p>A abstração de dados consiste em representar conceitualmente os dados que serão utilizados no banco de dados para, futuramente, implementá-los em um SGBD.</p>
+<p>É semelhante ao conceito de abstração da <strong>Programação Orientada a Objetos (POO)</strong>, em que uma classe é simplificada para representar apenas os atributos e características necessários.</p>
+<h2 id="usuarios-de-um-sgbd">Usuários de um SGBD</h2>
+<ul>
+<li>
+<p><strong>DBA (Database Administrator):</strong> administrador do banco de dados.</p>
+</li>
+<li>
+<p><strong>Designers:</strong> projetistas do banco de dados.</p>
+</li>
+<li>
+<p><strong>Analistas e programadores:</strong> responsáveis por desenvolver os programas que acessarão os dados.</p>
+</li>
+<li>
+<p><strong>Usuários finais:</strong> utilizadores do sistema.</p>
+</li>
+</ul>
+<h2 id="vantagens-de-um-sgbd">Vantagens de um SGBD</h2>
+<ul>
+<li>
+<p><strong>Controle de redundância:</strong> os dados utilizados em diferentes locais são gerenciados de forma a reduzir redundâncias e garantir maior consistência dos dados.</p>
+</li>
+<li>
+<p><strong>Controle de acesso e segurança:</strong> oferece mecanismos de segurança e controle de acesso, sem a necessidade de desenvolvê-los do zero.</p>
+</li>
+<li>
+<p><strong>Facilidade de utilização:</strong> permite realizar operações de maneira simplificada, utilizando recursos oferecidos pelo próprio sistema, seja visualmente ou por meio de programas integrados.</p>
+</li>
+<li>
+<p><strong>Eficiência nas consultas:</strong> permite realizar consultas ao banco de dados de maneira eficiente, sem a necessidade de implementar manualmente toda a lógica de busca dos dados na aplicação.</p>
+</li>
+<li>
+<p><strong>Backup e recuperação de dados:</strong> oferece mecanismos eficientes de backup e recuperação de dados, permitindo automatizar processos periódicos.</p>
+</li>
+<li>
+<p><strong>Integridade dos dados:</strong> permite estabelecer restrições para garantir a integridade dos dados, impedindo operações indevidas, como a exclusão de registros que não poderiam ser excluídos.</p>
+</li>
+</ul>
+<h2 id="modelo-de-dados">Modelo de dados</h2>
+<ul>
+<li>
+<p><strong>Modelo de alto nível:</strong> O modelo mais próximo de como  os usuários utilizam os dados, como por exemplo o modelo de entidade e relacionamento, semelhante ao de POO. É apenas um conceito, tudo que deve ser armazenado e salvo.</p>
+</li>
+<li>
+<p><strong>Modelo de baixo nível:</strong> A maneira que os dados vão ser organizados e ordenados no banco de dados e o seu tipo, não e tao conceitual, e sim algo mais preso ao SGBD</p>
+</li>
+<li>
+<p><strong>Modelo de dados de representação:</strong> Forma de como os dados vão serem implementados e interagir entre si, como por exemplo o modelo relacional.</p>
+</li>
+</ul>
+<h2 id="esquemas-instancias-e-estado-do-banco-de-dados">Esquemas, instâncias e estado do banco de dados</h2>
+<ul>
+<li>
+<p><strong>Esquema:</strong> Estrutura do banco de dados, apenas o modelo de como o banco de dados deve ser moldado</p>
+</li>
+<li>
+<p><strong>Instância:</strong> Os dados armazenados em um momento do tempo.</p>
+</li>
+</ul>
+<h2 id="linguagens">Linguagens</h2>
+<ul>
+<li>
+<p><strong>DDL</strong>: Normalmente utilizada para definir o esquema do banco de dados.</p>
+</li>
+<li>
+<p><strong>DML</strong>: Linguagem de manipulação de dados</p>
+</li>
+</ul>
+<p><a href="notas/2.Modelo%20Entidade-Relacionamento%20%28MER%29.html">2.Modelo Entidade-Relacionamento (MER)</a></p></article><article id="nota-f20e10acb6b5ea9a" data-path="notas/2.Modelo%20Entidade-Relacionamento%20%28MER%29.html"><h1>Modelo Entidade-Relacionamento (MER)</h1><p>Trata-se de um modelo de organização e armazenamento dos dados.</p>
+<h2 id="exemplo-de-modelagem">Exemplo de Modelagem</h2>
+<p>Em uma empresa:</p>
+<ul>
+<li>Cada departamento possui nome e número exclusivo.</li>
+<li>Um funcionário gerencia um departamento, e a data de início desse trabalho deve ser registrada.</li>
+<li>Um mesmo departamento pode estar localizado em diferentes prédios.</li>
+<li>Um departamento possui vários empregados que controlam vários projetos.</li>
+</ul>
+<h2 id="diagrama-er">Diagrama ER</h2>
+<p>O diagrama ER é uma forma de notação gráfica utilizada para representar um Modelo Entidade-Relacionamento (MER).</p>
+<h3 id="entidades">Entidades</h3>
+<ul>
+<li><strong>Entidade forte:</strong> objeto básico do MER que representa algo do mundo real, como um usuário ou um produto.</li>
+<li><strong>Entidade fraca:</strong> entidade que depende de uma entidade forte.</li>
+</ul>
+<blockquote>
+<p><strong>Observação:</strong> as entidades geralmente são descritas por meio de suas propriedades. Por exemplo, um usuário é descrito pelo nome, senha e e-mail, e não pela definição do que é um usuário.</p>
+</blockquote>
+<p><strong>Exemplo:</strong> na modelagem da empresa, o departamento é uma entidade, pois representa uma informação do mundo real que deve ser modelada no sistema.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221110858.png" alt="Pasted image 20261221110858" loading="lazy"></p>
+<h3 id="atributos">Atributos</h3>
+<p>Um atributo é uma propriedade que descreve uma entidade, de maneira semelhante à POO.</p>
+<p><strong>Exemplo:</strong> o nome do funcionário é um atributo da entidade Funcionário.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261221110843.png" alt="Pasted image 20261221110843" loading="lazy"></p>
+<h4 id="tipos-de-atributos">Tipos de Atributos</h4>
+<ul>
+<li>
+<p><strong>Simples:</strong> atributo com apenas uma informação (ident, dt_nasc, endereço, salário, sexo).</p>
+</li>
+<li>
+<p><strong>Composto:</strong> atributo formado por outros atributos (nome).</p>
+<p><span class="missing">Pasted image 20261221111151.png (indisponível)</span></p>
+</li>
+<li>
+<p><strong>Univalorado:</strong> possui apenas um valor (dt_nasc, salário).</p>
+</li>
+<li>
+<p><strong>Multivalorado:</strong> pode possuir vários valores (endereço).</p>
+</li>
+<li>
+<p><strong>Armazenado:</strong> atributo efetivamente armazenado no banco de dados.</p>
+</li>
+<li>
+<p><strong>Derivado:</strong> atributo obtido a partir de outro atributo (idade derivada de dt_nasc).</p>
+</li>
+</ul>
+<h3 id="instancia-e-esquema">Instância e Esquema</h3>
+<p>Fazendo uma comparação com a Programação Orientada a Objetos (POO):</p>
+<ul>
+<li><strong>Esquema:</strong> semelhante à classe na POO, representa o tipo de entidade criado, como Funcionário.</li>
+<li><strong>Instância:</strong> semelhante ao objeto na POO, representa uma ocorrência da entidade.</li>
+</ul>
+<p><strong>Exemplo de instâncias da entidade Funcionário:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Salário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jorge</td>
+<td>5.000</td>
+</tr>
+<tr>
+<td>Ana</td>
+<td>5.500</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chaves">Chaves</h3>
+<p>Uma chave é um atributo que assume um valor distinto para identificar unicamente uma entidade, como um UUID.</p></article></main>
+<aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
+</div>
+</body></html>
