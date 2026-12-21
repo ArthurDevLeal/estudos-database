@@ -1,7 +1,12 @@
 const practice = document.querySelector('#practice');
 const reading = document.querySelector('#reading');
 const category = document.querySelector('#quizzes');
-const levels = ['Fácil', 'Intermediário', 'Difícil'];
+const levels = [
+  ...Array(2).fill('Fácil'),
+  ...Array(4).fill('Média'),
+  ...Array(4).fill('Difícil'),
+  ...Array(2).fill('Desafio integrado')
+];
 let quiz;
 let step;
 let score;
@@ -38,9 +43,11 @@ function showQuestion() {
     const j = Math.floor(Math.random() * (i + 1));
     [options[i], options[j]] = [options[j], options[i]];
   }
+  const following = quizzes[(quizzes.indexOf(quiz) + 1) % quizzes.length];
+  const level = step >= 10 ? levels[step] + ' · ' + following.title : levels[step];
   practice.innerHTML = `
     <p class="level">Quiz · ${quiz.title}</p>
-    <div class="counter">${step + 1} de ${quiz.questions.length} · ${levels[step]}</div>
+    <div class="counter">${step + 1} de ${quiz.questions.length} · ${level}</div>
     <h1>${question}</h1>
     <div class="options"></div>
     <div role="status"></div>
