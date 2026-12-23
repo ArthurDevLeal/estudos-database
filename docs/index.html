@@ -428,42 +428,39 @@ WHERE nome = 'Caio';
 <blockquote>
 <p><code>DELETE FROM funcionario;</code> tenta excluir todas as linhas da tabela. Use esse comando somente quando essa for a intenção.</p>
 </blockquote>
-<h3 id="indexacao">Indexação</h3>
-<p>Um índice é uma estrutura de acesso para acelerar a recuperação de registros, acelerando as consultas no banco. É um arquivo secundário que aponta cada registro facilitando a busca.</p>
-<h4 id="tipos-de-indice">Tipos de índice</h4>
-<p>Os índices são baseados em arquivos ordenados e uasm estruturas geralmente de árvore (índice multiniveis e arvores binárias) para organizar esse índice.</p>
-<p>Se assemelha a um sumário de um livro, vc busca a informação no índice ao inves de rodar todo livro buscando aquela informação</p>
-<h4 id="indice-primario">Índice primário</h4>
-<p>É o índice que trabalha com o campo chave de ordenação, ele pega grupo de informação e deixea no índice.</p>
-<p><span class="missing">Pasted image 20261223133923.png (indisponível)</span></p>
-<p><em>O índice trabalha em um campo de chave ordenada, trabalhando em 1 espaco de informações, divindo em bloco para facilitar a busca. Exemplo de 10 em 10, vc divide a quantidade de índices, filtra a partir do índice e ai acessa essa parte e busca por perto do índice.</em></p>
-<h4 id="indice-secundario">Índice secundário</h4>
-<p>índice que nem sempre trabalha com um campo ordenado, mas ele traz todas as informações para o índice, ao invés do primário que so raz uma informação chave.</p>
-<p><span class="missing">Pasted image 20261223134123.png (indisponível)</span></p>
-<h4 id="criar-indices">Criar índices</h4>
+<h2 id="indexacao">Indexação</h2>
+<p>Um <strong>índice</strong> é uma estrutura de acesso que ajuda o banco a encontrar registros sem percorrer toda a tabela. Funciona como o índice remissivo de um livro. Você procura o termo e vai direto à página indicada.</p>
+<p>No MySQL com InnoDB, os índices comuns usam uma estrutura de árvore B. Ela mantém as chaves ordenadas e facilita tanto a busca por um valor quanto a busca por um intervalo.</p>
+<h3 id="indice-primario">Índice primário</h3>
+<p>No modelo clássico de arquivos ordenados, o índice primário usa a chave pela qual os registros estão organizados. O índice pode guardar apenas o primeiro valor de cada bloco. A busca localiza o bloco no índice e depois procura o registro dentro dele.</p>
+<p><img src="anexos/_media/47a74f9f30c2ea1cf2d3db80.png" alt="Pasted image 20261223133923" loading="lazy"></p>
+<blockquote>
+<p>No InnoDB, a chave primária é usada como <strong>índice clusterizado</strong>. As folhas desse índice armazenam as próprias linhas da tabela.</p>
+</blockquote>
+<h3 id="indice-secundario">Índice secundário</h3>
+<p>O <strong>índice secundário</strong> oferece outro caminho para encontrar os registros. Por exemplo, em uma tabela organizada por <code>ident</code>, um índice secundário em <code>nome</code> facilita a busca de funcionários pelo nome.</p>
+<p>No InnoDB, cada entrada do índice secundário armazena o valor indexado e a chave primária da linha. A chave primária permite buscar as demais colunas quando a consulta precisa delas.</p>
+<p><img src="anexos/_media/ebd1516ffa4dd6f953d9e14d.png" alt="Pasted image 20261223134123" loading="lazy"></p>
+<h3 id="quando-criar-um-indice">Quando criar um índice</h3>
 <ul>
-<li>Índices devem cubrir campos que serão pesquisados com muita frequência</li>
-<li>indexar chaves estrageiras para usar join</li>
-<li>Criar índice para colunas que são pesquisadas por intervalo</li>
-<li>Criar índice para coluna que são utilizadas em where</li>
+<li>Considere colunas usadas com frequência em filtros <code>WHERE</code>, em intervalos e em condições de junção (<code>JOIN</code>).</li>
+<li>O InnoDB exige um índice nas colunas da chave estrangeira e cria um automaticamente se ainda não houver um índice adequado.</li>
+<li>Avalie se o filtro reduz bastante o número de linhas. Mesmo uma coluna com dois valores pode ser útil em um índice se a consulta buscar um valor raro.</li>
+<li>Evite índices redundantes ou pouco usados. Eles ocupam espaço e precisam ser atualizados quando os dados mudam.</li>
 </ul>
-<h4 id="nao-criar-indice">Não criar índice</h4>
-<ul>
-<li>Retorno da consulta que retorna muitas linhas</li>
-<li>Nunca criar índice que o campo não filtra nada</li>
-<li>Evitar para colunas com valores binários</li>
-</ul>
-<pre><code class="language-mysql">CREATE [unique] INDEX &lt;nome&gt; ON &lt;nomeTabela&gt;(&lt;colunas&gt;);
+<h3 id="criar-e-excluir-indices-no-mysql">Criar e excluir índices no MySQL</h3>
+<pre><code class="language-sql">-- Índice simples
+CREATE INDEX idx_func_nome ON funcionario (nome);
 
--- Exemplo
+-- Índice composto
+CREATE INDEX idx_func_nome_sobrenome ON funcionario (nome, sobrenome);
 
-CREATE INDEX index_func_nome ON funcionario(nome);
-CREATE INDEX index_func_nome_sobrenome ON funcionario(nome,sobrenome);
-
--- Ao criar com UNIQUE
-
-CREATE UNIQUE INDEX index_func_nome_unique ON funcionar(nome);
-</code></pre></article></main>
+-- Remove o índice simples
+DROP INDEX idx_func_nome ON funcionario;
+</code></pre>
+<p>O índice composto pode ajudar buscas por <code>nome</code> ou pelo par <code>nome, sobrenome</code>. Nesse caso, vale avaliar se o índice simples ainda é necessário. A ordem das colunas importa em um índice composto.</p>
+<p>A opção <code>UNIQUE</code> também exige que os valores indexados sejam únicos. Use-a quando a unicidade fizer parte da regra de negócio. Nomes de funcionários podem se repetir.</p>
+<p><a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-index-types.html">Tipos de índices no InnoDB</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/drop-index.html">Sintaxe de DROP INDEX</a></p></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
