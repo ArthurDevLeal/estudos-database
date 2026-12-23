@@ -236,34 +236,38 @@
 <p>Os registros não possuem uma ordenação, então a tabela pode ter ordem diferentes, mas se possuírem os mesmos dados então as tabelas são iguais.</p>
 <p>Cada valor do registro é um valor atômico, cada valor é apenas um unico valor, seja um valor ou NULL.</p>
 <p><strong>Restrição de chave</strong>
-Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</p></article><article id="nota-5012bb3f0e8c2506" data-path="notas/4.MER%20%20para%20relacional.html"><h1>MER  para relacional</h1><h4 id="mapeamento">Mapeamento</h4>
-<p>É uma forma de projetar um banco de dados relacional, através de um projeto conceitual.
-A maneira clássica é construir um modelo conceitual e depois converter para um modelo lógico e implementável.</p>
-<p><strong>Mapeamento entidade forte</strong>
-Para cada tipo entidade Forte é criado uma tabela no modelo relacional, incluindo cada atributo simples e componentes simples.
-Um atributo chave é escolhido como chave primaria, normalmente um UUID</p>
-<p><strong>Para atributos multivalorados</strong>
-Deverá criar uma nova tabela deverá existir o atributo multivalorado e a chave que veio da entidade mae dele.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223085522.png" alt="Pasted image 20261223085522" loading="lazy"></p>
-<p><strong>Mapeamento da entidade fraca</strong>
-Deverá criar uma nova trabela incluindo os atributos simples e componentes simples, e a chave da entidade forte associada a chave da entidade fraca.<img src="anexos/Dados/Pasted%20image%2020261223085722.png" alt="Pasted image 20261223085722" loading="lazy"></p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223085732.png" alt="Pasted image 20261223085732" loading="lazy"></p>
-<p><strong>Abordagens de relacionamento</strong>
-- Abordagem com FK (Mais utilizada)
-Escolha uma das tabelas, por exemplo uma tabela A e inclua como FK de A a chave primaira de B.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223090236.png" alt="Pasted image 20261223090236" loading="lazy"></p>
-<p>Departamento: A
-Funcionário: B</p>
+Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</p></article><article id="nota-5012bb3f0e8c2506" data-path="notas/4.MER%20%20para%20relacional.html"><h1>MER  para relacional</h1><h2 id="mapeamento">Mapeamento</h2>
+<p>O mapeamento é uma forma de projetar um banco de dados relacional a partir de um modelo conceitual.</p>
+<p>Na abordagem clássica, primeiro se constrói o <strong>modelo conceitual</strong> e depois se faz a conversão para um <strong>modelo lógico</strong> que possa ser implementado.</p>
+<h3 id="mapeamento-de-entidades-fortes">Mapeamento de entidades fortes</h3>
+<p>Para cada tipo de entidade forte, cria-se uma tabela no modelo relacional. A tabela inclui os atributos simples e os componentes simples dos atributos compostos.</p>
+<p>Escolhe-se um atributo-chave como <strong>chave primária (PK)</strong>. Um exemplo é o UUID.</p>
+<h3 id="mapeamento-de-atributos-multivalorados">Mapeamento de atributos multivalorados</h3>
+<p>Para cada atributo multivalorado, cria-se uma tabela com duas informações:</p>
 <ul>
-<li>
-<p>Abordarem de relação unificada
-Unificar ambos tipos em uma única tabela</p>
-</li>
-<li>
-<p>Abordagem refernecia cruzada
-Criar uma terceria tabela como referencia entre duas tabelas, cruzando as chaves de A e B</p>
-</li>
-</ul></article><article id="nota-e9215d95b048dc72" data-path="notas/5.SGDBs.html"><h1>SGDBs</h1><p>É um pacote de soluções par</p></article><article id="nota-fe9b43a368b900c6" data-path="notas/Dados/Pasted%20image%2020261221111151.png.html"><h1>Pasted image 20261221111151.png</h1></article></main>
+<li>O valor do atributo multivalorado.</li>
+<li>A chave da entidade à qual o atributo pertence.</li>
+</ul>
+<p><img src="anexos/Dados/Pasted%20image%2020261223085522.png" alt="Pasted image 20261223085522" loading="lazy"></p>
+<h3 id="mapeamento-de-entidades-fracas">Mapeamento de entidades fracas</h3>
+<p>Para cada tipo de entidade fraca, cria-se uma tabela com seus atributos simples e os componentes simples dos atributos compostos.</p>
+<p>A <strong>chave primária</strong> dessa tabela combina a chave da entidade forte com a chave parcial da entidade fraca.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261223085722.png" alt="Pasted image 20261223085722" loading="lazy"></p>
+<p><img src="anexos/Dados/Pasted%20image%2020261223085732.png" alt="Pasted image 20261223085732" loading="lazy"></p>
+<h2 id="mapeamento-de-relacionamentos">Mapeamento de relacionamentos</h2>
+<h3 id="abordagem-com-chave-estrangeira-fk">Abordagem com chave estrangeira (FK)</h3>
+<p>Na abordagem mais utilizada, escolhe-se uma das tabelas para receber a chave primária da outra como <strong>chave estrangeira (FK)</strong>.</p>
+<p><strong>Exemplo de mapeamento:</strong></p>
+<ul>
+<li><strong>Tabela A:</strong> Departamento.</li>
+<li><strong>Tabela B:</strong> Funcionário.</li>
+</ul>
+<p>Nesse exemplo, a chave primária da tabela B é incluída na tabela A como chave estrangeira.</p>
+<p><img src="anexos/Dados/Pasted%20image%2020261223090236.png" alt="Pasted image 20261223090236" loading="lazy"></p>
+<h3 id="abordagem-de-relacao-unificada">Abordagem de relação unificada</h3>
+<p>Reúnem-se os dois tipos de entidade em uma única tabela.</p>
+<h3 id="abordagem-de-referencia-cruzada">Abordagem de referência cruzada</h3>
+<p>Cria-se uma terceira tabela que associa as tabelas A e B por meio de suas respectivas chaves.</p></article><article id="nota-e9215d95b048dc72" data-path="notas/5.SGDBs.html"><h1>SGDBs</h1><p>É um pacote de soluções para fazer a gestão eficiente com mais funcionalidades de um banco de dados</p></article><article id="nota-fe9b43a368b900c6" data-path="notas/Dados/Pasted%20image%2020261221111151.png.html"><h1>Pasted image 20261221111151.png</h1></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
