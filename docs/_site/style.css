@@ -156,3 +156,34 @@ button.primary:hover {background:var(--strong)}
 .deleteControl button {border:1px solid var(--line);padding:0 14px}
 .deleteControl button:last-child {color:#ff999f}
 .light .deleteControl button:last-child {color:#ac2537}
+
+/* Syntax colors for the Markdown reader */
+:root {
+  --code-keyword: #c6a3ff;
+  --code-comment: #9da5bb;
+  --code-string: #b8df91;
+  --code-number: #ffc184;
+  --code-name: #8ed5ff;
+  --code-operator: #e0b3f7;
+}
+:root.light {
+  --code-keyword: #6424a9;
+  --code-comment: #546479;
+  --code-string: #376912;
+  --code-number: #983c0d;
+  --code-name: #045c83;
+  --code-operator: #793280;
+}
+main pre, main code {
+  font-family: "JetBrains Mono", "JetBrainsMono Nerd Font Mono", "Cascadia Code",
+    "DejaVu Sans Mono", ui-monospace, monospace;
+}
+main pre {font-size: .875rem; line-height: 1.65; tab-size: 4}
+main pre code {padding: 0; font-size: inherit}
+.codehilite {min-width: 0}
+.codehilite :is(.k,.kc,.kd,.kn,.kp,.kr,.kt) {color: var(--code-keyword); font-weight: 600}
+.codehilite :is(.c,.ch,.cm,.cp,.cpf,.c1,.cs) {color: var(--code-comment); font-style: italic}
+.codehilite :is(.s,.sa,.sb,.sc,.sd,.s1,.s2,.se,.sh,.si,.sr,.ss,.sx,.dl) {color: var(--code-string)}
+.codehilite :is(.m,.mb,.mf,.mh,.mi,.mo,.il) {color: var(--code-number)}
+.codehilite :is(.nb,.nc,.nd,.nf,.nn,.nt,.nv,.bp,.fm) {color: var(--code-name)}
+.codehilite :is(.o,.ow,.p) {color: var(--code-operator)}

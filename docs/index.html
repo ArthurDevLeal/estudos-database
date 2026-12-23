@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banco de Dados · Caderno de estudos</title>
-<link rel="stylesheet" href="_site/style.css?v=9">
+<link rel="stylesheet" href="_site/style.css?v=10">
 <script defer src="_site/reader.js?v=4"></script>
 <script defer src="_site/questions.js?v=9"></script>
 <script defer src="_site/quiz.js?v=9"></script>
@@ -229,8 +229,9 @@
 <em>OBS: mais comuns são tabela,linha,coluna,tipo</em></p>
 <p><img src="anexos/_media/eb92660b6a486a4a458a1ee7.png" alt="Pasted image 20261221153709" loading="lazy"></p>
 <p><em>Uma tabela funcionário, com as colunas ident, nome, endereço, salario e possui as linhas de cada pessoa.</em></p>
-<pre><code class="language-sql">Funcionario(ident:int;nome:string;endereco:string;salario:real;dt_nasc:date);
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="n">Funcionario</span><span class="p">(</span><span class="n">ident</span><span class="p">:</span><span class="nb">int</span><span class="p">;</span><span class="n">nome</span><span class="p">:</span><span class="n">string</span><span class="p">;</span><span class="n">endereco</span><span class="p">:</span><span class="n">string</span><span class="p">;</span><span class="n">salario</span><span class="p">:</span><span class="nb">real</span><span class="p">;</span><span class="n">dt_nasc</span><span class="p">:</span><span class="nb">date</span><span class="p">);</span>
+</code></pre></div>
+
 <p><em>OBS: Essa tabela por ter 5 colunas então possui grau 5</em></p>
 <p><strong>Ordenação de registro em uma tabela</strong></p>
 <p>Os registros não possuem uma ordenação, então a tabela pode ter ordem diferentes, mas se possuírem os mesmos dados então as tabelas são iguais.</p>
@@ -343,44 +344,48 @@ Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</
 <li><strong>DML</strong> (<em>Data Manipulation Language</em>) inclui os comandos para inserir, alterar e excluir registros.</li>
 </ul>
 <h3 id="modelo-de-exemplo-da-empresa">Modelo de exemplo da empresa</h3>
-<pre><code class="language-text">Funcionario(ident, nome, sobrenome, endereco, dt_nasc, salario, sexo, supident, dnumero)
+<div class="codehilite"><pre><span></span><code>Funcionario(ident, nome, sobrenome, endereco, dt_nasc, salario, sexo, supident, dnumero)
 Dependente(fident, nome, dt_nasc, sexo, relacionamento)
 Departamento(numero, nome, gident, dinicio)
 Localizacoes(dnumero, localizacao)
 Projeto(numero, telefone, dnumero)
 Trabalha_em(pnumero, fident, horas)
-</code></pre>
+</code></pre></div>
+
 <h2 id="comandos-ddl">Comandos DDL</h2>
 <p>No MySQL, <code>CREATE SCHEMA</code> cria um banco de dados, <code>CREATE TABLE</code> cria uma tabela, <code>CREATE VIEW</code> cria uma visão e <code>CREATE TRIGGER</code> cria um gatilho.</p>
 <h3 id="create-table">CREATE TABLE</h3>
 <p>Define o nome da tabela, suas colunas, os tipos de dados e as restrições. No exemplo, <code>ident</code> é a chave primária de <code>funcionario</code>.</p>
-<pre><code class="language-sql">CREATE TABLE funcionario (
-    ident INT PRIMARY KEY,
-    nome VARCHAR(80) NOT NULL,
-    sobrenome VARCHAR(80) NOT NULL,
-    endereco VARCHAR(120),
-    dt_nasc DATE,
-    salario DECIMAL(10, 2),
-    sexo CHAR(1),
-    supident INT,
-    dnumero INT
-);
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">ident</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nome</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sobrenome</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">endereco</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span>
+<span class="w">    </span><span class="n">dt_nasc</span><span class="w"> </span><span class="nb">DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">salario</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="n">sexo</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">    </span><span class="n">supident</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">dnumero</span><span class="w"> </span><span class="nb">INT</span>
+<span class="p">);</span>
+</code></pre></div>
+
 <p><img src="anexos/_media/4909ce3fc6a447bcb98322f3.png" alt="Pasted image 20261223123244" loading="lazy"></p>
 <p><strong>Chaves estrangeiras (FK):</strong> <code>supident</code> referencia o identificador de outro funcionário, e <code>dnumero</code> referencia o número de um departamento. A tabela <code>departamento</code> precisa existir para que a segunda chave estrangeira seja criada.</p>
-<pre><code class="language-sql">ALTER TABLE funcionario
-    ADD CONSTRAINT fk_funcionario_supervisor
-        FOREIGN KEY (supident) REFERENCES funcionario (ident),
-    ADD CONSTRAINT fk_funcionario_departamento
-        FOREIGN KEY (dnumero) REFERENCES departamento (numero);
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">funcionario</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">fk_funcionario_supervisor</span>
+<span class="w">        </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">supident</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="p">(</span><span class="n">ident</span><span class="p">),</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">fk_funcionario_departamento</span>
+<span class="w">        </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">dnumero</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">departamento</span><span class="w"> </span><span class="p">(</span><span class="n">numero</span><span class="p">);</span>
+</code></pre></div>
+
 <p><img src="anexos/_media/3c5f492c18e6d4ef482c53db.png" alt="Pasted image 20261223123537" loading="lazy"></p>
 <h3 id="alter-table">ALTER TABLE</h3>
 <p>Altera a estrutura de uma tabela existente. Pode adicionar, modificar ou remover colunas e restrições.</p>
 <p><img src="anexos/_media/be16f427f891b994509b8c3f.png" alt="Pasted image 20261223123957" loading="lazy"></p>
 <p><strong>Exemplo:</strong> para remover a coluna <code>endereco</code> no MySQL, use:</p>
-<pre><code class="language-sql">ALTER TABLE funcionario DROP COLUMN endereco;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">endereco</span><span class="p">;</span>
+</code></pre></div>
+
 <p><img src="anexos/_media/0490a74cda624c2cef65f394.png" alt="Pasted image 20261223124145" loading="lazy"></p>
 <blockquote>
 <p>Em chaves estrangeiras, <code>ON DELETE CASCADE</code> também exclui as linhas que referenciam a linha removida. Já <code>ON DELETE RESTRICT</code> bloqueia a exclusão enquanto houver referências.</p>
@@ -389,48 +394,52 @@ Trabalha_em(pnumero, fident, horas)
 <p>Os exemplos desta seção consideram a estrutura original, com a coluna <code>endereco</code>.</p>
 <h3 id="insert">INSERT</h3>
 <p>Insere um registro na tabela. A lista de colunas indica a ordem dos valores. Os identificadores usados em chaves estrangeiras precisam existir nas tabelas referenciadas.</p>
-<pre><code class="language-sql">INSERT INTO funcionario
-    (ident, nome, sobrenome, endereco, dt_nasc, salario, sexo, supident, dnumero)
-VALUES
-    (1163, 'Claudia', 'Morais', 'Rua A - 1 - SP', '1994-02-23', 5595.00, 'F', 1, 4);
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">funcionario</span>
+<span class="w">    </span><span class="p">(</span><span class="n">ident</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">sobrenome</span><span class="p">,</span><span class="w"> </span><span class="n">endereco</span><span class="p">,</span><span class="w"> </span><span class="n">dt_nasc</span><span class="p">,</span><span class="w"> </span><span class="n">salario</span><span class="p">,</span><span class="w"> </span><span class="n">sexo</span><span class="p">,</span><span class="w"> </span><span class="n">supident</span><span class="p">,</span><span class="w"> </span><span class="n">dnumero</span><span class="p">)</span>
+<span class="k">VALUES</span>
+<span class="w">    </span><span class="p">(</span><span class="mi">1163</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Claudia&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Morais&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Rua A - 1 - SP&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;1994-02-23&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">5595</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;F&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+</code></pre></div>
+
 <h3 id="insert-com-select">INSERT com SELECT</h3>
 <p>Insere na tabela de destino as linhas retornadas por uma consulta. Neste exemplo, <code>depts_info</code> é uma tabela de resumo que já deve existir.</p>
-<pre><code class="language-sql">INSERT INTO depts_info (dnome, no_func, t_salario)
-SELECT d.nome, COUNT(*), SUM(f.salario)
-FROM departamento AS d
-JOIN funcionario AS f ON f.dnumero = d.numero
-GROUP BY d.numero, d.nome;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">depts_info</span><span class="w"> </span><span class="p">(</span><span class="n">dnome</span><span class="p">,</span><span class="w"> </span><span class="n">no_func</span><span class="p">,</span><span class="w"> </span><span class="n">t_salario</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">salario</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">departamento</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">d</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">dnumero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">numero</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">nome</span><span class="p">;</span>
+</code></pre></div>
+
 <h3 id="update">UPDATE</h3>
 <p>Altera registros existentes. O <code>WHERE</code> define quais linhas serão atualizadas.</p>
-<pre><code class="language-sql">UPDATE projeto
-SET dnumero = 5
-WHERE numero = 1;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">projeto</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">dnumero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
 <p>O filtro também pode usar uma subconsulta. O exemplo abaixo atribui ao departamento 5 os projetos dos departamentos com uma localização em Minas:</p>
-<pre><code class="language-sql">UPDATE projeto
-SET dnumero = 5
-WHERE dnumero IN (
-    SELECT dnumero
-    FROM localizacoes
-    WHERE localizacao = 'Minas'
-);
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">projeto</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">dnumero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">dnumero</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">dnumero</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">localizacoes</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">localizacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Minas&#39;</span>
+<span class="p">);</span>
+</code></pre></div>
+
 <h3 id="delete">DELETE</h3>
 <p>Exclui os registros que atendem à condição do <code>WHERE</code>.</p>
-<pre><code class="language-sql">DELETE FROM funcionario
-WHERE ident = 1676;
+<div class="codehilite"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">funcionario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ident</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1676</span><span class="p">;</span>
 
-DELETE FROM funcionario
-WHERE nome = 'Caio';
-</code></pre>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">funcionario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Caio&#39;</span><span class="p">;</span>
+</code></pre></div>
+
 <blockquote>
 <p><code>DELETE FROM funcionario;</code> tenta excluir todas as linhas da tabela. Use esse comando somente quando essa for a intenção.</p>
 </blockquote>
 <h2 id="indexacao">Indexação</h2>
 <p>Um <strong>índice</strong> é uma estrutura de acesso que ajuda o banco a encontrar registros sem percorrer toda a tabela. Funciona como o índice remissivo de um livro. Você procura o termo e vai direto à página indicada.</p>
-<p>No MySQL com InnoDB, os índices comuns usam uma estrutura de árvore B. Ela mantém as chaves ordenadas e facilita tanto a busca por um valor quanto a busca por um intervalo.</p>
 <h3 id="indice-primario">Índice primário</h3>
 <p>No modelo clássico de arquivos ordenados, o índice primário usa a chave pela qual os registros estão organizados. O índice pode guardar apenas o primeiro valor de cada bloco. A busca localiza o bloco no índice e depois procura o registro dentro dele.</p>
 <p><img src="anexos/_media/47a74f9f30c2ea1cf2d3db80.png" alt="Pasted image 20261223133923" loading="lazy"></p>
@@ -446,15 +455,16 @@ WHERE nome = 'Caio';
 <li>Evite índices redundantes ou pouco usados. Eles ocupam espaço e precisam ser atualizados quando os dados mudam.</li>
 </ul>
 <h3 id="criar-e-excluir-indices-no-mysql">Criar e excluir índices no MySQL</h3>
-<pre><code class="language-sql">-- Índice simples
-CREATE INDEX idx_func_nome ON funcionario (nome);
+<div class="codehilite"><pre><span></span><code><span class="c1">-- Índice simples</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_func_nome</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">);</span>
 
--- Índice composto
-CREATE INDEX idx_func_nome_sobrenome ON funcionario (nome, sobrenome);
+<span class="c1">-- Índice composto</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_func_nome_sobrenome</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">funcionario</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">sobrenome</span><span class="p">);</span>
 
--- Remove o índice simples
-DROP INDEX idx_func_nome ON funcionario;
-</code></pre>
+<span class="c1">-- Remove o índice simples</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_func_nome</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">funcionario</span><span class="p">;</span>
+</code></pre></div>
+
 <p>O índice composto pode ajudar buscas por <code>nome</code> ou pelo par <code>nome, sobrenome</code>. Nesse caso, vale avaliar se o índice simples ainda é necessário. A ordem das colunas importa em um índice composto.</p>
 <p>A opção <code>UNIQUE</code> também exige que os valores indexados sejam únicos. Use-a quando a unicidade fizer parte da regra de negócio. Nomes de funcionários podem se repetir.</p>
 <p><a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-index-types.html">Tipos de índices no InnoDB</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/drop-index.html">Sintaxe de DROP INDEX</a></p></article></main>
