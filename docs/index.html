@@ -434,9 +434,6 @@ WHERE nome = 'Caio';
 <h3 id="indice-primario">Índice primário</h3>
 <p>No modelo clássico de arquivos ordenados, o índice primário usa a chave pela qual os registros estão organizados. O índice pode guardar apenas o primeiro valor de cada bloco. A busca localiza o bloco no índice e depois procura o registro dentro dele.</p>
 <p><img src="anexos/_media/47a74f9f30c2ea1cf2d3db80.png" alt="Pasted image 20261223133923" loading="lazy"></p>
-<blockquote>
-<p>No InnoDB, a chave primária é usada como <strong>índice clusterizado</strong>. As folhas desse índice armazenam as próprias linhas da tabela.</p>
-</blockquote>
 <h3 id="indice-secundario">Índice secundário</h3>
 <p>O <strong>índice secundário</strong> oferece outro caminho para encontrar os registros. Por exemplo, em uma tabela organizada por <code>ident</code>, um índice secundário em <code>nome</code> facilita a busca de funcionários pelo nome.</p>
 <p>No InnoDB, cada entrada do índice secundário armazena o valor indexado e a chave primária da linha. A chave primária permite buscar as demais colunas quando a consulta precisa delas.</p>
