@@ -374,7 +374,25 @@ restricoes...
 <span class="missing">Pasted image 20261223124145.png (indisponível)</span></p>
 <p>comando insert permite inserir um regitro na tabela</p>
 <pre><code class="language-mysql">inert into funcionario
-values (1163,&quot;Claudia&quot;,&quot;Morais&quot;, &quot;rua A - 1 - SP)
+values (1163,&quot;Claudia&quot;,&quot;Morais&quot;, &quot;rua A - 1 - SP&quot;,&quot;1924-232-232&quot;.5595.00,&quot;F&quot;,1,4)
+</code></pre>
+<p>Inserter by select</p>
+<pre><code class="language-mysql">insert into depts_info(dnome,no_func,t_salario)
+select ...
+from ...
+</code></pre>
+<p>update</p>
+<pre><code class="language-mysql">update projeto
+set localizacao=&quot;minas&quot;,dnumero=5
+where numero = 1
+</code></pre>
+<pre><code class="language-mysql">update projeto
+set localizacao=&quot;minas&quot;,dnumero=5
+where numero in (
+    select...
+    from...
+    where...
+)
 </code></pre></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
