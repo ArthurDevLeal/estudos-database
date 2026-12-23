@@ -20,7 +20,7 @@
 <dialog aria-label="Busca"><div class="field"><input type="search" aria-label="Buscar nas notas" placeholder="Buscar por título ou conteúdo" autofocus><button id="close">Esc</button></div><div id="results"></div></dialog>
 <button id="shade" aria-label="Fechar menu" hidden></button>
 <div class="layout">
-<nav id="notes" aria-label="Notas"><details open><summary>Anotações</summary><a href="#nota-2bfd6982d878c0d1">Visão geral de banco de dados</a><a href="#nota-f20e10acb6b5ea9a">Modelo Entidade-Relacionamento (MER)</a><a href="#nota-d53f54d06ff3c1ab">Modelo Relacional</a><a href="#nota-5012bb3f0e8c2506">MER  para relacional</a><a href="#nota-e9215d95b048dc72">SGDBs</a></details><details open><summary>Dados</summary><a href="#nota-fe9b43a368b900c6">Pasted image 20261221111151.png</a></details><details id="quizzes"><summary>Quizzes</summary></details></nav>
+<nav id="notes" aria-label="Notas"><details open><summary>Anotações</summary><a href="#nota-2bfd6982d878c0d1">Visão geral de banco de dados</a><a href="#nota-f20e10acb6b5ea9a">Modelo Entidade-Relacionamento (MER)</a><a href="#nota-d53f54d06ff3c1ab">Modelo Relacional</a><a href="#nota-5012bb3f0e8c2506">MER  para relacional</a><a href="#nota-e9215d95b048dc72">SGDBs</a></details><details id="quizzes"><summary>Quizzes</summary></details></nav>
 <main id="reading" tabindex="-1"><article id="nota-2bfd6982d878c0d1" data-path="notas/1.Vis%C3%A3o%20geral%20de%20banco%20de%20dados.html"><h1>Visão geral de banco de dados</h1><h2 id="conceito-de-banco-de-dados">Conceito de Banco de Dados</h2>
 <p>O objetivo de um banco de dados é armazenar dados para que possam ser recuperados posteriormente.</p>
 <p>Um banco de dados é uma coleção de dados que representam informações do mundo real e que precisam ser armazenados.</p>
@@ -124,11 +124,11 @@
 <p><strong>Observação:</strong> as entidades geralmente são descritas por meio de suas propriedades. Por exemplo, um usuário é descrito pelo nome, senha e e-mail, e não pela definição do que é um usuário.</p>
 </blockquote>
 <p><strong>Exemplo:</strong> na modelagem da empresa, o departamento é uma entidade, pois representa uma informação do mundo real que deve ser modelada no sistema.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221110858.png" alt="Pasted image 20261221110858" loading="lazy"></p>
+<p><img src="anexos/_media/d3c8c29301dcae31b0a7116c.png" alt="Pasted image 20261221110858" loading="lazy"></p>
 <h3 id="atributos">Atributos</h3>
 <p>Um atributo é uma propriedade que descreve uma entidade, de maneira semelhante à POO.</p>
 <p><strong>Exemplo:</strong> o nome do funcionário é um atributo da entidade Funcionário.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221110843.png" alt="Pasted image 20261221110843" loading="lazy"></p>
+<p><img src="anexos/_media/4458841b6ead6caaa076f7a3.png" alt="Pasted image 20261221110843" loading="lazy"></p>
 <h4 id="tipos-de-atributos">Tipos de Atributos</h4>
 <ul>
 <li>
@@ -182,44 +182,44 @@
 <blockquote>
 <p><em>Um exemplo é o ato do funcionario </em><em>gerencia</em><em> um DP e o Dp </em><em>possui</em><em> varios empregados e </em><em>controla</em><em> varios projetos</em></p>
 </blockquote>
-<p><img src="anexos/Dados/Pasted%20image%2020261221131514.png" alt="Pasted image 20261221131514" loading="lazy"></p>
+<p><img src="anexos/_media/dd0de8ac9c012aec7c08c63a.png" alt="Pasted image 20261221131514" loading="lazy"></p>
 <p>Um tipo de relacionamento R entre n entidades E1, E2, ..., En é um conjunto de associações entre entidades.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221131605.png" alt="Pasted image 20261221131605" loading="lazy"></p>
+<p><img src="anexos/_media/8bbc43a892de827fa78ac508.png" alt="Pasted image 20261221131605" loading="lazy"></p>
 <blockquote>
 <p><em>O funcionário e1 se relaciona com d1 por meio de r1</em></p>
 </blockquote>
 <h4 id="relacionamento-recursivo">Relacionamento recursivo</h4>
 <p>Quando uma entidade se relaciona com diferentes entidades e possui diferentes funcionalidades dependendo da sua relação.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132139.png" alt="Pasted image 20261221132139" loading="lazy"></p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132645.png" alt="Pasted image 20261221132645" loading="lazy"></p>
+<p><img src="anexos/_media/6823289489d31e077c7e4b96.png" alt="Pasted image 20261221132139" loading="lazy"></p>
+<p><img src="anexos/_media/9078dd9c9ff473245eb14934.png" alt="Pasted image 20261221132645" loading="lazy"></p>
 <blockquote>
 <p><em>Cada funcionario so pode ser supervisionado por um só mas pode supervisionar varios</em></p>
 </blockquote>
 <h3 id="cardinalidade">Cardinalidade</h3>
 <p>Especifica o núimero máximod e instancias de relacionamento que se pode existir</p>
 <h4 id="11">1:1</h4>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132254.png" alt="Pasted image 20261221132254" loading="lazy"></p>
+<p><img src="anexos/_media/47fa9a0efb1f70e968176083.png" alt="Pasted image 20261221132254" loading="lazy"></p>
 <h4 id="1n">1:N</h4>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132410.png" alt="Pasted image 20261221132410" loading="lazy"></p>
+<p><img src="anexos/_media/4277bfc6906f50db0d03e147.png" alt="Pasted image 20261221132410" loading="lazy"></p>
 <h4 id="mn">M:N</h4>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132528.png" alt="Pasted image 20261221132528" loading="lazy"></p>
+<p><img src="anexos/_media/f4439a373acb994c9063efca.png" alt="Pasted image 20261221132528" loading="lazy"></p>
 <h3 id="restricao-de-participacao">Restrição de participação</h3>
 <p>Condição para que se aquela entidade necessita de uma relação para existir ou não.</p>
 <blockquote>
 <p><em>Exemplo é uma parte de configuração da conta de um usuario é necessário que a configuração tenha um usuário ou seja depende da existencia de um usuario ter uma configuração</em></p>
 </blockquote>
-<p><img src="anexos/Dados/Pasted%20image%2020261221132946.png" alt="Pasted image 20261221132946" loading="lazy"></p>
+<p><img src="anexos/_media/7bdf0e5725ab03da063cad67.png" alt="Pasted image 20261221132946" loading="lazy"></p>
 <blockquote>
 <p><em>N funcionario trabalha obrigatoriamente para um DP e um DP é gerenciado obrigatoriamente por um funcionário.</em></p>
 </blockquote>
 <h3 id="relacionamento-com-atributos">Relacionamento com atributos</h3>
 <p>Quando é necessário salvar ou atualizar um atributo quando há uma relação entre duas entidades.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221133133.png" alt="Pasted image 20261221133133" loading="lazy"></p>
+<p><img src="anexos/_media/9f10a54c1770befd999cb4aa.png" alt="Pasted image 20261221133133" loading="lazy"></p>
 <blockquote>
 <p><em>Um funcionário precisa slvar a data que comecou a gerencias o DP e um funcionário deve salvar a quantidade de horas que trabalha em cada projeto.</em></p>
 </blockquote>
 <h3 id="exemplo-geral-de-mer">Exemplo Geral de MER</h3>
-<p><img src="anexos/Dados/Pasted%20image%2020261221133249.png" alt="Pasted image 20261221133249" loading="lazy"></p></article><article id="nota-d53f54d06ff3c1ab" data-path="notas/3.Modelo%20Relacional.html"><h1>Modelo Relacional</h1><p>Modelo que representa um banco como muitas relações, exemplo, uma linha se relaciona com outra tabela.</p>
+<p><img src="anexos/_media/7fa186cd3a4952274cd183d7.png" alt="Pasted image 20261221133249" loading="lazy"></p></article><article id="nota-d53f54d06ff3c1ab" data-path="notas/3.Modelo%20Relacional.html"><h1>Modelo Relacional</h1><p>Modelo que representa um banco como muitas relações, exemplo, uma linha se relaciona com outra tabela.</p>
 <p>Uma linha representa uma entidade ou relacionamento do mundo real.</p>
 <p><strong>Glossario</strong>
 - Relação -&gt; Tabela
@@ -227,7 +227,7 @@
 - Atributo -&gt; Coluna (campo)
 - Domínio -&gt; Tipo de dado
 <em>OBS: mais comuns são tabela,linha,coluna,tipo</em></p>
-<p><img src="anexos/Dados/Pasted%20image%2020261221153709.png" alt="Pasted image 20261221153709" loading="lazy"></p>
+<p><img src="anexos/_media/eb92660b6a486a4a458a1ee7.png" alt="Pasted image 20261221153709" loading="lazy"></p>
 <p><em>Uma tabela funcionário, com as colunas ident, nome, endereço, salario e possui as linhas de cada pessoa.</em></p>
 <pre><code class="language-sql">Funcionario(ident:int;nome:string;endereco:string;salario:real;dt_nasc:date);
 </code></pre>
@@ -248,12 +248,12 @@ Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</
 <li>O valor do atributo multivalorado.</li>
 <li>A chave da entidade à qual o atributo pertence.</li>
 </ul>
-<p><img src="anexos/Dados/Pasted%20image%2020261223085522.png" alt="Pasted image 20261223085522" loading="lazy"></p>
+<p><img src="anexos/_media/c07e969cb0ccbac71c71a2ef.png" alt="Pasted image 20261223085522" loading="lazy"></p>
 <h3 id="mapeamento-de-entidades-fracas">Mapeamento de entidades fracas</h3>
 <p>Para cada tipo de entidade fraca, cria-se uma tabela com seus atributos simples e os componentes simples dos atributos compostos.</p>
 <p>A <strong>chave primária</strong> dessa tabela combina a chave da entidade forte com a chave parcial da entidade fraca.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223085722.png" alt="Pasted image 20261223085722" loading="lazy"></p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223085732.png" alt="Pasted image 20261223085732" loading="lazy"></p>
+<p><img src="anexos/_media/83d7ae0a079132eabd9e275e.png" alt="Pasted image 20261223085722" loading="lazy"></p>
+<p><img src="anexos/_media/f08a72ccd798c00a52e57148.png" alt="Pasted image 20261223085732" loading="lazy"></p>
 <h2 id="mapeamento-de-relacionamentos">Mapeamento de relacionamentos</h2>
 <h3 id="abordagem-com-chave-estrangeira-fk">Abordagem com chave estrangeira (FK)</h3>
 <p>Na abordagem mais utilizada, escolhe-se uma das tabelas para receber a chave primária da outra como <strong>chave estrangeira (FK)</strong>.</p>
@@ -263,11 +263,11 @@ Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</
 <li><strong>Tabela B:</strong> Funcionário.</li>
 </ul>
 <p>Nesse exemplo, a chave primária da tabela B é incluída na tabela A como chave estrangeira.</p>
-<p><img src="anexos/Dados/Pasted%20image%2020261223090236.png" alt="Pasted image 20261223090236" loading="lazy"></p>
+<p><img src="anexos/_media/a4c9f3b9c74ac3adb31f5bd0.png" alt="Pasted image 20261223090236" loading="lazy"></p>
 <h3 id="abordagem-de-relacao-unificada">Abordagem de relação unificada</h3>
 <p>Reúnem-se os dois tipos de entidade em uma única tabela.</p>
 <h3 id="abordagem-de-referencia-cruzada">Abordagem de referência cruzada</h3>
-<p>Cria-se uma terceira tabela que associa as tabelas A e B por meio de suas respectivas chaves.</p></article><article id="nota-e9215d95b048dc72" data-path="notas/5.SGDBs.html"><h1>SGDBs</h1><p>É um pacote de soluções para fazer a gestão eficiente com mais funcionalidades de um banco de dados</p></article><article id="nota-fe9b43a368b900c6" data-path="notas/Dados/Pasted%20image%2020261221111151.png.html"><h1>Pasted image 20261221111151.png</h1></article></main>
+<p>Cria-se uma terceira tabela que associa as tabelas A e B por meio de suas respectivas chaves.</p></article><article id="nota-e9215d95b048dc72" data-path="notas/5.SGDBs.html"><h1>SGDBs</h1><p>É um pacote de soluções para fazer a gestão eficiente com mais funcionalidades de um banco de dados</p></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
