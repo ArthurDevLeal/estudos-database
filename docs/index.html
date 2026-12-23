@@ -267,8 +267,76 @@ Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</
 <h3 id="abordagem-de-relacao-unificada">Abordagem de relação unificada</h3>
 <p>Reúnem-se os dois tipos de entidade em uma única tabela.</p>
 <h3 id="abordagem-de-referencia-cruzada">Abordagem de referência cruzada</h3>
-<p>Cria-se uma terceira tabela que associa as tabelas A e B por meio de suas respectivas chaves.</p></article><article id="nota-42284690d47c3f1a" data-path="notas/5.Normaliza%C3%A7%C3%A3o.html"><h1>Normalização</h1><p><strong>Dependências funcionais</strong>
-Uma restrição imposta a conjuntos de um banco de dados, </p></article></main>
+<p>Cria-se uma terceira tabela que associa as tabelas A e B por meio de suas respectivas chaves.</p></article><article id="nota-42284690d47c3f1a" data-path="notas/5.Normaliza%C3%A7%C3%A3o.html"><h1>Normalização</h1><h2 id="normalizacao">Normalização</h2>
+<p>A <strong>normalização</strong> é o processo de organizar os dados em tabelas para reduzir repetições desnecessárias e evitar inconsistências ao inserir, atualizar ou excluir registros.</p>
+<p><strong>Exemplo:</strong> se o nome de um aluno aparece em todas as suas matrículas, corrigir um erro no nome exige alterar várias linhas. Se uma delas ficar de fora, o mesmo aluno aparecerá com nomes diferentes.</p>
+<h2 id="dependencias-funcionais">Dependências funcionais</h2>
+<p>Uma <strong>dependência funcional</strong> é uma restrição que determina que, para cada valor de um atributo ou conjunto de atributos, só pode existir um valor correspondente de outro atributo.</p>
+<p>Escrevemos <code>A → B</code> e lemos “A determina B”.</p>
+<ul>
+<li><code>id_aluno → nome_aluno</code>: o código de um aluno determina seu nome.</li>
+<li>O inverso pode falhar, pois dois alunos podem ter o mesmo nome.</li>
+</ul>
+<h2 id="formas-normais">Formas normais</h2>
+<p>Considere uma escola em que cada aluno recebe uma única nota final por disciplina e cada disciplina tem um único professor responsável.</p>
+<h3 id="primeira-forma-normal-1fn">Primeira forma normal (1FN)</h3>
+<p>Cada campo deve conter um valor atômico. Em vez de guardar “Banco de Dados, Redes” na mesma célula, criamos uma linha para cada matrícula.</p>
+<table>
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Nome</th>
+<th>Disciplina</th>
+<th>Professor</th>
+<th>Nome do professor</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ana</td>
+<td>BD</td>
+<td>10</td>
+<td>Carlos</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Ana</td>
+<td>Redes</td>
+<td>20</td>
+<td>Júlia</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>João</td>
+<td>BD</td>
+<td>10</td>
+<td>Carlos</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Nesse exemplo, a <strong>chave primária composta</strong> é formada pelo código do aluno e pelo código da disciplina.</p>
+<h3 id="segunda-forma-normal-2fn">Segunda forma normal (2FN)</h3>
+<p>A tabela deve estar na 1FN e cada atributo que não faz parte de nenhuma chave candidata deve depender da chave inteira.</p>
+<p>A nota depende do par <strong>aluno e disciplina</strong>. Já o nome do aluno depende apenas do aluno, e os dados do professor dependem apenas da disciplina. Para eliminar essas dependências parciais, separamos as tabelas:</p>
+<ul>
+<li><strong>Aluno:</strong> <code>id_aluno</code>, <code>nome_aluno</code>.</li>
+<li><strong>Disciplina:</strong> <code>id_disciplina</code>, <code>id_professor</code>, <code>nome_professor</code>.</li>
+<li><strong>Matrícula:</strong> <code>id_aluno</code>, <code>id_disciplina</code>, <code>nota</code>.</li>
+</ul>
+<h3 id="terceira-forma-normal-3fn">Terceira forma normal (3FN)</h3>
+<p>Na tabela Disciplina ainda existe uma <strong>dependência transitiva</strong>:</p>
+<p><code>id_disciplina → id_professor → nome_professor</code></p>
+<p>O nome do professor depende do código do professor. Para colocar essa tabela na 3FN, mantemos a 2FN e separamos os dados do professor:</p>
+<ul>
+<li><strong>Professor:</strong> <code>id_professor</code>, <code>nome_professor</code>.</li>
+<li><strong>Disciplina:</strong> <code>id_disciplina</code>, <code>id_professor</code> (FK).</li>
+</ul>
+<p>Assim, se Carlos lecionar várias disciplinas, basta corrigir seu nome uma vez na tabela Professor.</p></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
