@@ -336,64 +336,98 @@ Duas linhas não podem ter o mesmo registro em todos os campos ao mesmo tempo.</
 <li><strong>Professor:</strong> <code>id_professor</code>, <code>nome_professor</code>.</li>
 <li><strong>Disciplina:</strong> <code>id_disciplina</code>, <code>id_professor</code> (FK).</li>
 </ul>
-<p>Assim, se Carlos lecionar várias disciplinas, basta corrigir seu nome uma vez na tabela Professor.</p></article><article id="nota-d0ad9a7aade7da35" data-path="notas/6.Linguagem%20SQL%20DDL.html"><h1>Linguagem SQL DDL</h1><p>SQL = Structured Query Language</p>
-<p><strong>Contexto didático: Empresa</strong>
-Funcionario(ident,nome,sobrenome,edereco,dtnasc,salario,sexo,supident,dnumero)
-Dependente(findent,nome,dt_nasc,sexo,relacionamento)
-Departamento(numero,nome,gindent,dinicio)
-Localizacoes(dnumero,localizacao)
-Projeto(numero,telefone,dnumero)
-Trabalha_em(pnumero,fident,horas)</p>
-<p>A linguagem permite a definicao e manipulacao dos dados, e permite especificar as restricoes e possibilidade de manipular efetivamente os dados</p>
-<p><strong>Comandos</strong></p>
-<pre><code class="language-mysql">create schema
-create domain
-create table
-create view
-create trigger
-...
+<p>Assim, se Carlos lecionar várias disciplinas, basta corrigir seu nome uma vez na tabela Professor.</p></article><article id="nota-d0ad9a7aade7da35" data-path="notas/6.Linguagem%20SQL%20DDL.html"><h1>Linguagem SQL DDL</h1><h2 id="linguagem-sql">Linguagem SQL</h2>
+<p><strong>SQL</strong> é a sigla de <em>Structured Query Language</em> (Linguagem de Consulta Estruturada).</p>
+<ul>
+<li><strong>DDL</strong> (<em>Data Definition Language</em>) define a estrutura do banco de dados e suas restrições.</li>
+<li><strong>DML</strong> (<em>Data Manipulation Language</em>) inclui os comandos para inserir, alterar e excluir registros.</li>
+</ul>
+<h3 id="modelo-de-exemplo-da-empresa">Modelo de exemplo da empresa</h3>
+<pre><code class="language-text">Funcionario(ident, nome, sobrenome, endereco, dt_nasc, salario, sexo, supident, dnumero)
+Dependente(fident, nome, dt_nasc, sexo, relacionamento)
+Departamento(numero, nome, gident, dinicio)
+Localizacoes(dnumero, localizacao)
+Projeto(numero, telefone, dnumero)
+Trabalha_em(pnumero, fident, horas)
 </code></pre>
-<p>Utilizado para criar obojetos de banco de dados</p>
-<pre><code class="language-mysql">create table funcionario
-(
-atributos...
-restricoes...
+<h2 id="comandos-ddl">Comandos DDL</h2>
+<p>No MySQL, <code>CREATE SCHEMA</code> cria um banco de dados, <code>CREATE TABLE</code> cria uma tabela, <code>CREATE VIEW</code> cria uma visão e <code>CREATE TRIGGER</code> cria um gatilho.</p>
+<h3 id="create-table">CREATE TABLE</h3>
+<p>Define o nome da tabela, suas colunas, os tipos de dados e as restrições. No exemplo, <code>ident</code> é a chave primária de <code>funcionario</code>.</p>
+<pre><code class="language-sql">CREATE TABLE funcionario (
+    ident INT PRIMARY KEY,
+    nome VARCHAR(80) NOT NULL,
+    sobrenome VARCHAR(80) NOT NULL,
+    endereco VARCHAR(120),
+    dt_nasc DATE,
+    salario DECIMAL(10, 2),
+    sexo CHAR(1),
+    supident INT,
+    dnumero INT
 );
 </code></pre>
-<p><em>OBS: create table é usado para criar tabelas no banco de dados, dando nome atributos,etc.</em></p>
-<p><span class="missing">Pasted image 20261223123244.png (indisponível)</span></p>
-<p>Para adicionar as FK que é supident e dnumero, basta depois de K colocar<span class="missing">Pasted image 20261223123537.png (indisponível)</span></p>
-<p><strong>Alter table</strong></p>
-<pre><code class="language-mysql">alter table objeto
-(
-)
+<p><img src="anexos/_media/4909ce3fc6a447bcb98322f3.png" alt="Pasted image 20261223123244" loading="lazy"></p>
+<p><strong>Chaves estrangeiras (FK):</strong> <code>supident</code> referencia o identificador de outro funcionário, e <code>dnumero</code> referencia o número de um departamento. A tabela <code>departamento</code> precisa existir para que a segunda chave estrangeira seja criada.</p>
+<pre><code class="language-sql">ALTER TABLE funcionario
+    ADD CONSTRAINT fk_funcionario_supervisor
+        FOREIGN KEY (supident) REFERENCES funcionario (ident),
+    ADD CONSTRAINT fk_funcionario_departamento
+        FOREIGN KEY (dnumero) REFERENCES departamento (numero);
 </code></pre>
-<p>Altera definicao de algum objeto, nesse caso uma table</p>
-<p><span class="missing">Pasted image 20261223123957.png (indisponível)</span></p>
-<p>Excluindo campo endereco, através da claúsula CASCADE ou restrict
-<span class="missing">Pasted image 20261223124145.png (indisponível)</span></p>
-<p>comando insert permite inserir um regitro na tabela</p>
-<pre><code class="language-mysql">inert into funcionario
-values (1163,&quot;Claudia&quot;,&quot;Morais&quot;, &quot;rua A - 1 - SP&quot;,&quot;1924-232-232&quot;.5595.00,&quot;F&quot;,1,4)
+<p><img src="anexos/_media/3c5f492c18e6d4ef482c53db.png" alt="Pasted image 20261223123537" loading="lazy"></p>
+<h3 id="alter-table">ALTER TABLE</h3>
+<p>Altera a estrutura de uma tabela existente. Pode adicionar, modificar ou remover colunas e restrições.</p>
+<p><img src="anexos/_media/be16f427f891b994509b8c3f.png" alt="Pasted image 20261223123957" loading="lazy"></p>
+<p><strong>Exemplo:</strong> para remover a coluna <code>endereco</code> no MySQL, use:</p>
+<pre><code class="language-sql">ALTER TABLE funcionario DROP COLUMN endereco;
 </code></pre>
-<p>Inserter by select</p>
-<pre><code class="language-mysql">insert into depts_info(dnome,no_func,t_salario)
-select ...
-from ...
+<p><img src="anexos/_media/0490a74cda624c2cef65f394.png" alt="Pasted image 20261223124145" loading="lazy"></p>
+<blockquote>
+<p>Em chaves estrangeiras, <code>ON DELETE CASCADE</code> também exclui as linhas que referenciam a linha removida. Já <code>ON DELETE RESTRICT</code> bloqueia a exclusão enquanto houver referências.</p>
+</blockquote>
+<h2 id="comandos-dml">Comandos DML</h2>
+<p>Os exemplos desta seção consideram a estrutura original, com a coluna <code>endereco</code>.</p>
+<h3 id="insert">INSERT</h3>
+<p>Insere um registro na tabela. A lista de colunas indica a ordem dos valores. Os identificadores usados em chaves estrangeiras precisam existir nas tabelas referenciadas.</p>
+<pre><code class="language-sql">INSERT INTO funcionario
+    (ident, nome, sobrenome, endereco, dt_nasc, salario, sexo, supident, dnumero)
+VALUES
+    (1163, 'Claudia', 'Morais', 'Rua A - 1 - SP', '1994-02-23', 5595.00, 'F', 1, 4);
 </code></pre>
-<p>update</p>
-<pre><code class="language-mysql">update projeto
-set localizacao=&quot;minas&quot;,dnumero=5
-where numero = 1
+<h3 id="insert-com-select">INSERT com SELECT</h3>
+<p>Insere na tabela de destino as linhas retornadas por uma consulta. Neste exemplo, <code>depts_info</code> é uma tabela de resumo que já deve existir.</p>
+<pre><code class="language-sql">INSERT INTO depts_info (dnome, no_func, t_salario)
+SELECT d.nome, COUNT(*), SUM(f.salario)
+FROM departamento AS d
+JOIN funcionario AS f ON f.dnumero = d.numero
+GROUP BY d.numero, d.nome;
 </code></pre>
-<pre><code class="language-mysql">update projeto
-set localizacao=&quot;minas&quot;,dnumero=5
-where numero in (
-    select...
-    from...
-    where...
-)
-</code></pre></article></main>
+<h3 id="update">UPDATE</h3>
+<p>Altera registros existentes. O <code>WHERE</code> define quais linhas serão atualizadas.</p>
+<pre><code class="language-sql">UPDATE projeto
+SET dnumero = 5
+WHERE numero = 1;
+</code></pre>
+<p>O filtro também pode usar uma subconsulta. O exemplo abaixo atribui ao departamento 5 os projetos dos departamentos com sede em Minas:</p>
+<pre><code class="language-sql">UPDATE projeto
+SET dnumero = 5
+WHERE dnumero IN (
+    SELECT dnumero
+    FROM localizacoes
+    WHERE localizacao = 'Minas'
+);
+</code></pre>
+<h3 id="delete">DELETE</h3>
+<p>Exclui os registros que atendem à condição do <code>WHERE</code>.</p>
+<pre><code class="language-sql">DELETE FROM funcionario
+WHERE ident = 1676;
+
+DELETE FROM funcionario
+WHERE nome = 'Caio';
+</code></pre>
+<blockquote>
+<p><code>DELETE FROM funcionario;</code> tenta excluir todas as linhas da tabela. Use esse comando somente quando essa for a intenção.</p>
+</blockquote></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
