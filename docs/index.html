@@ -444,8 +444,22 @@ WHERE nome = 'Caio';
 <ul>
 <li>Índices devem cubrir campos que serão pesquisados com muita frequência</li>
 <li>indexar chaves estrageiras para usar join</li>
-<li>Criar </li>
-</ul></article></main>
+<li>Criar índice para colunas que são pesquisadas por intervalo</li>
+<li>Criar índice para coluna que são utilizadas em where</li>
+</ul>
+<h4 id="nao-criar-indice">Não criar índice</h4>
+<ul>
+<li>Retorno da consulta que retorna muitas linhas</li>
+<li>Nunca criar índice que o campo não filtra nada</li>
+<li>Evitar para colunas com valores binários</li>
+</ul>
+<pre><code class="language-mysql">CREATE [unique] INDEX &lt;nome&gt; ON &lt;nomeTabela&gt; (&lt;colunas&gt;);
+
+// Exemplo
+
+CREATE INDEX index_func_nome ON funcionario (nome);
+CREATE INDEX index_func_n_s 
+</code></pre></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
 </div>
