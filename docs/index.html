@@ -408,7 +408,7 @@ GROUP BY d.numero, d.nome;
 SET dnumero = 5
 WHERE numero = 1;
 </code></pre>
-<p>O filtro também pode usar uma subconsulta. O exemplo abaixo atribui ao departamento 5 os projetos dos departamentos com sede em Minas:</p>
+<p>O filtro também pode usar uma subconsulta. O exemplo abaixo atribui ao departamento 5 os projetos dos departamentos com uma localização em Minas:</p>
 <pre><code class="language-sql">UPDATE projeto
 SET dnumero = 5
 WHERE dnumero IN (
