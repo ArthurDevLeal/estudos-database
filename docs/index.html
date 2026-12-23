@@ -453,12 +453,16 @@ WHERE nome = 'Caio';
 <li>Nunca criar índice que o campo não filtra nada</li>
 <li>Evitar para colunas com valores binários</li>
 </ul>
-<pre><code class="language-mysql">CREATE [unique] INDEX &lt;nome&gt; ON &lt;nomeTabela&gt; (&lt;colunas&gt;);
+<pre><code class="language-mysql">CREATE [unique] INDEX &lt;nome&gt; ON &lt;nomeTabela&gt;(&lt;colunas&gt;);
 
-// Exemplo
+-- Exemplo
 
-CREATE INDEX index_func_nome ON funcionario (nome);
-CREATE INDEX index_func_n_s 
+CREATE INDEX index_func_nome ON funcionario(nome);
+CREATE INDEX index_func_nome_sobrenome ON funcionario(nome,sobrenome);
+
+-- Ao criar com UNIQUE
+
+CREATE UNIQUE INDEX index_func_nome_unique ON funcionar(nome);
 </code></pre></article></main>
 <section id="practice" hidden tabindex="-1"></section>
 <aside><nav aria-label="Nesta nota"><strong>Nesta nota</strong><div id="outline"></div></nav></aside>
